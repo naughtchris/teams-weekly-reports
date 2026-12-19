@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國一 AI 錯題快篩與複習工作台</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+    pre::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    pre::-webkit-scrollbar-thumb {
+      background-color: #CBD5E1;
+      border-radius: 9999px;
+    }
+    .tab-panel {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg">
+    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toast-msg">已完成！</span>
+  </div>
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3 gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">國一 AI 錯題快篩與複習工作台</h1>
+            <p class="text-xs text-slate-500">家長批次匯入 ➔ 孩子 5 分鐘點選 ➔ 匯出 NotebookLM</p>
+          </div>
+        </div>
+
+        <!-- 3 Main Tabs -->
+        <nav aria-label="主要分頁" class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+          <button type="button" data-tab="workbench" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors bg-indigo-50 text-indigo-700">
+            1. 錯題快篩工作台
+          </button>
+          <button type="button" data-tab="prompts" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-medium transition-colors text-slate-600 hover:bg-slate-100">
+            2. AI 指令庫（含段考講義）
+          </button>
+          <button type="button" data-tab="guide" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-medium transition-colors text-slate-600 hover:bg-slate-100">
+            3. 複習流程與分工指南
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: 錯題快篩工作台 -->
+    <!-- ========================================================= -->
+    <section id="tab-workbench" class="tab-panel space-y-5">
+
+      <!-- Top Bar: Subject Switcher + Child Focus Mode Toggle -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">選擇科目（動態切換 A/B/C/D 錯因標籤）</span>
+            <div id="subject-buttons" class="flex flex-wrap items-center gap-2 mt-2">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Child Focus Mode Toggle -->
+          <div class="flex items-center gap-2 self-start sm:self-end">
+            <button type="button" id="focus-mode-btn" onclick="toggleFocusMode()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all shadow-sm bg-white border-slate-200 text-slate-700 hover:bg-slate-50">
+              <span id="focus-dot" class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+              <span id="focus-label">開啟孩子專注模式</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Current Subject Tag Legend Strip -->
+        <div id="subject-legend" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-2 border-t border-slate-100">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- STEP 1: 家長批次匯入區 (Collapsible & Hidden in Focus Mode) -->
+      <div id="parent-import-section" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+        <button type="button" onclick="toggleImportCollapse()" class="w-full px-5 py-4 flex items-center justify-between bg-slate-50/70 hover:bg-slate-100/70 transition-colors text-left">
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-slate-800 text-white text-xs font-bold flex items-center justify-center">1</span>
+            <div>
+              <h2 class="text-sm sm:text-base font-bold text-slate-900">步驟 1：家長批次匯入錯題</h2>
+              <p class="text-xs text-slate-500">貼上 Gemini 整理好的錯題文字，一鍵生成快篩卡片</p>
+            </div>
+          </div>
+          <svg id="import-chevron" class="w-5 h-5 text-slate-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <div id="import-body" class="p-5 space-y-4 border-t border-slate-100">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="meta-semester" class="block text-xs font-semibold text-slate-700 mb-1">年級學期（檔名用）</label>
+              <input id="meta-semester" type="text" placeholder="例如：7上" oninput="updateMeta()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="meta-week" class="block text-xs font-semibold text-slate-700 mb-1">週次（檔名用）</label>
+              <input id="meta-week" type="text" placeholder="例如：W15" oninput="updateMeta()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="meta-unit" class="block text-xs font-semibold text-slate-700 mb-1">單元名稱</label>
+              <input id="meta-unit" type="text" placeholder="例如：一元一次方程式" oninput="updateMeta()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+          <div class="text-xs text-slate-500 bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
+            <span>標準匯出檔名預覽：<strong id="filename-preview" class="text-indigo-700 font-mono">7上_W15_數學_一元一次方程式.md</strong></span>
+            <span>建議依科目分別存入對應的 NotebookLM 筆記本</span>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <label for="batch-input" class="text-xs font-semibold text-slate-700">批次貼上錯題文字（支援 ### Q1、1.、- 題目：、或空白行分段）</label>
+              <button type="button" onclick="loadSampleQuestions()" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-3 py-1 rounded-lg transition-colors">
+                載入本科目範例錯題（3–4 題）
+              </button>
+            </div>
+            <textarea id="batch-input" rows="5" placeholder="### Q1&#10;- 題目：解方程式 3(x - 2) = 2x + 4，則 x = ？ (A) 2 (B) 6 (C) 10 (D) -2&#10;- 正解：C&#10;- 學生錯答：B" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" onclick="parseBatchInput()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+              解析成快篩卡片
+            </button>
+            <button type="button" onclick="toggleManualForm()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition-colors">
+              ＋手動新增一題
+            </button>
+            <button type="button" onclick="requestClearAll()" id="clear-all-btn" class="ml-auto text-xs font-medium text-rose-600 hover:text-rose-700 px-3 py-2 rounded-lg hover:bg-rose-50 transition-colors">
+              清空全部題目
+            </button>
+          </div>
+
+          <!-- Inline Manual Add Form (Hidden by default) -->
+          <div id="manual-add-box" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-3">
+            <div class="text-xs font-bold text-slate-700">手動新增單題</div>
+            <textarea id="m-question" rows="2" placeholder="輸入題目內容..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input id="m-answer" type="text" placeholder="正解（例如：C）" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <input id="m-wrong" type="text" placeholder="學生錯答（例如：B）" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="addManualQuestion()" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">確認加入</button>
+              <button type="button" onclick="toggleManualForm()" class="px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-200 text-xs font-medium">取消</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: 孩子快篩區 (Progress Bar + Large Touch Cards) -->
+      <div class="space-y-4">
+        <!-- Progress Header -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">2</span>
+              <h2 class="text-sm sm:text-base font-bold text-slate-900">步驟 2：孩子快篩分類（每題點一下就好）</h2>
+            </div>
+            <span id="progress-text" class="text-xs sm:text-sm font-bold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">已完成分類 0 / 0 題</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <p id="encourage-msg" class="text-xs text-slate-500 mt-2">先從上方「載入本科目範例錯題」或貼上錯題開始吧！</p>
+        </div>
+
+        <!-- Question Cards Container -->
+        <div id="cards-container" class="space-y-4">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- STEP 3: 即時盲點統計與一鍵匯出 NotebookLM -->
+      <div id="export-section" class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-5">
+        <div class="flex items-center gap-2.5">
+          <span class="w-6 h-6 rounded-lg bg-emerald-600 text-white text-xs font-bold flex items-center justify-center">3</span>
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">步驟 3：即時盲點統計與匯出 NotebookLM 專用檔</h2>
+            <p class="text-xs text-slate-500">匯出時會自動附上【給 NotebookLM 的聚焦指示】，讓語音把 80% 時間留給 A+D 核心盲點</p>
+          </div>
+        </div>
+
+        <!-- Priority Summary Cards (A+D vs B+C) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div class="rounded-xl bg-rose-50/70 border border-rose-200/80 p-4 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-bold text-rose-700">🔥 核心盲點（A + D）</div>
+              <div class="text-xs text-rose-600/90 mt-0.5">建議 NotebookLM 語音 80% 聚焦深度講解</div>
+            </div>
+            <div id="stat-core" class="text-2xl font-bold text-rose-700">0 <span class="text-xs font-medium">題</span></div>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-4 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-bold text-slate-700">⚡ 習慣／基礎提醒（B + C）</div>
+              <div class="text-xs text-slate-500 mt-0.5">考前防呆口訣與結尾快速提醒即可</div>
+            </div>
+            <div id="stat-habit" class="text-2xl font-bold text-slate-700">0 <span class="text-xs font-medium">題</span></div>
+          </div>
+        </div>
+
+        <!-- 4 Category Breakdown -->
+        <div id="stat-breakdown" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <button type="button" onclick="toggleMarkdownPreview()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition-colors">
+            預覽 Markdown
+          </button>
+          <button type="button" onclick="copyExportMarkdown()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition-colors">
+            一鍵複製 Markdown
+          </button>
+          <button type="button" onclick="downloadExportMarkdown()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+            下載 .md 檔
+          </button>
+        </div>
+
+        <!-- Toggleable Markdown Preview -->
+        <div id="md-preview-wrap" class="hidden">
+          <pre id="md-preview-code" class="max-h-80 overflow-auto rounded-xl bg-slate-900 text-slate-100 p-4 text-xs font-mono leading-relaxed whitespace-pre-wrap"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: NotebookLM & Gemini 指令庫 -->
+    <!-- ========================================================= -->
+    <section id="tab-prompts" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
+        <h2 class="text-base font-bold text-slate-900">AI 指令庫（Gemini 轉檔 ➔ NotebookLM 每週語音／段考講義）</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          段考前可使用最上方的<strong>「個人化段考弱點復習講義」</strong>（純靠錯題也能自動補齊課綱骨架）；平時每週則依序使用<strong>指令 A～D</strong>。
+        </p>
+      </div>
+
+      <!-- Featured Card: Exam Weak-Point Review Handout Prompt with Live Range Filler -->
+      <div class="bg-white rounded-2xl border-2 border-indigo-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 bg-indigo-50/60 border-b border-indigo-100 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold text-white bg-indigo-600 px-2.5 py-0.5 rounded-full">段考專用・重點指令</span>
+              <span class="text-xs font-semibold text-indigo-700 bg-white border border-indigo-200 px-2.5 py-0.5 rounded-full">純靠錯題＋自動補齊課綱骨架</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 mt-1.5">NotebookLM「個人化段考弱點復習講義」Prompt</h3>
+          </div>
+          <button type="button" onclick="copyTextById('p-exam-handout', this)" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+            一鍵複製段考講義指令
+          </button>
+        </div>
+
+        <!-- Live Range Filler Bar -->
+        <div class="p-4 sm:px-5 bg-slate-50 border-b border-slate-200/80 space-y-2.5">
+          <div class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            段考範圍即時填入器（修改下方欄位，Prompt 內容會同步自動更新）
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label for="exam-sem" class="block text-xs font-medium text-slate-600 mb-1">年級學期</label>
+              <input id="exam-sem" type="text" value="國一上" oninput="updateExamPrompt()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="exam-sub" class="block text-xs font-medium text-slate-600 mb-1">科目</label>
+              <input id="exam-sub" type="text" value="數學" oninput="updateExamPrompt()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="exam-range" class="block text-xs font-medium text-slate-600 mb-1">段考章節範圍</label>
+              <input id="exam-range" type="text" value="第 1 章到第 3 章" oninput="updateExamPrompt()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+        </div>
+
+        <div class="p-5 bg-white">
+          <pre id="p-exam-handout" class="text-xs sm:text-sm text-slate-700 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+        </div>
+      </div>
+
+      <!-- Prompt A: Gemini Batch Converter -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-semibold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-full">貼給 Gemini（搭配題庫截圖／文字）</span>
+            <h3 class="text-base font-bold text-slate-900 mt-1">指令 A：題庫錯題批次轉檔（輸出標準格式貼入本工具）</h3>
+          </div>
+          <button type="button" onclick="copyTextById('p-gemini', this)" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors">一鍵複製</button>
+        </div>
+        <div class="p-5 bg-slate-50/70">
+          <pre id="p-gemini" class="text-xs sm:text-sm text-slate-700 whitespace-pre-wrap font-sans leading-relaxed">請幫我辨識我上傳的線上題庫錯題截圖（或文字），整理成以下極簡 Markdown 格式，讓我可以直接貼入錯題快篩工具。
+
+【輸出規則】
+1. 絕對不要輸出官方詳解、不要自己猜測錯因，只要忠實還原「題目」、「正解」與「學生錯答」。
+2. 若題目包含圖表或幾何圖形，請用一句簡短的話在題目後方補述關鍵圖形資訊。
+3. 嚴格依照以下格式輸出，每題之間空一行：
+
+### Q1
+- 題目：（完整題幹與選項）
+- 正解：（正確選項或答案）
+- 學生錯答：（學生畫記或選錯的答案，若看不出來請填「未標示」）</pre>
+        </div>
+      </div>
+
+      <!-- Prompt B: NotebookLM Audio Overview -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full">NotebookLM 語音總覽「自訂」欄位</span>
+            <h3 class="text-base font-bold text-slate-900 mt-1">指令 B：每週 10–15 分鐘盲點語音總覽（80% 聚焦 A/D）</h3>
+          </div>
+          <button type="button" onclick="copyTextById('p-audio', this)" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors">一鍵複製</button>
+        </div>
+        <div class="p-5 bg-slate-50/70">
+          <pre id="p-audio" class="text-xs sm:text-sm text-slate-700 whitespace-pre-wrap font-sans leading-relaxed">請為一位台灣國一學生製作一段 10 到 15 分鐘的「本週錯題盲點解析」語音。
+
+【風格與禁令】
+1. 絕對禁止無意義的寒暄、開場白、互相吹捧或假裝驚訝（不要說「嗨大家好」、「這真是太有趣了」），請在 15 秒內直接切入正題。
+2. 語氣要詼諧、幽默、一針見血，像是一位很懂國中生腦迴路的幽默老師或學長姐。可以用輕鬆吐槽點出陷阱，但核心目的是鼓勵與建立信心，不要說教。
+3. 全程使用台灣國中生聽得懂的自然口語與課綱用語。
+
+【時間分配與內容架構】
+請嚴格依照檔案頂部的【聚焦指示】分配時間，不要逐題照本宣科念題目，而是依錯誤觀念歸類：
+1. 直接破題（約 1 分鐘）：快速點出這週最集中的 2 到 3 個核心盲點。
+2. 核心盲點解剖（佔 80% 時間，主攻標記為 A 與 D 的題目）：兩位主持人分工：
+   - 主持人 A（偵探）：用詼諧方式還原「當下大腦哪個步驟想歪了」。
+   - 主持人 B（導正）：用生活化比喻、反例或好記口訣把底層觀念講透，並給出一個「防呆動作」。
+3. 習慣與粗心快閃吐槽（約 1-2 分鐘，針對標記 B 與 C 的題目）：不必重講大觀念，用快節奏幽默提醒這週的眼殘／計算／記憶盲點，整理 3 條下週必看避坑指南直接收尾。</pre>
+        </div>
+      </div>
+
+      <!-- Prompt C: 1-Page Cheat Sheet -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">NotebookLM 對話框</span>
+            <h3 class="text-base font-bold text-slate-900 mt-1">指令 C：每週產出「1 頁極簡避坑講義」</h3>
+          </div>
+          <button type="button" onclick="copyTextById('p-sheet', this)" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors">一鍵複製</button>
+        </div>
+        <div class="p-5 bg-slate-50/70">
+          <pre id="p-sheet" class="text-xs sm:text-sm text-slate-700 whitespace-pre-wrap font-sans leading-relaxed">請只根據我目前勾選的錯題來源，為一位台灣國一學生整理一份「本週極簡避坑講義」。
+
+【格式與字數要求】
+1. 總份量控制在「1 頁 A4 內」能看完的精簡篇幅，禁止長篇大論與廢話。
+2. 語氣幽默、直白、用台灣國中生熟悉的課綱名詞。
+
+【內容架構】
+一、本週三大重災區（一句話總結）
+將這些錯題（優先聚焦 A 與 D 類）歸納成 2～3 個最核心的錯誤觀念，直接點出這週大腦最常在哪裡「斷線」。
+
+二、踩雷對照表（請用 Markdown 表格呈現）
+欄位依序為：【易錯觀念】、【你當時怎麼想歪的（盲點）】、【正確破題動作（第一步要做什麼）】。每個格子不超過 30 字，求精準好記。
+
+三、考前 10 秒防呆口訣
+針對本週盲點，寫 3 條朗朗上口、寫題目時能立刻套用的檢查口訣。</pre>
+        </div>
+      </div>
+
+      <!-- Prompt D: 5-Question Variant Quiz -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-semibold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full">NotebookLM 對話框</span>
+            <h3 class="text-base font-bold text-slate-900 mt-1">指令 D：每週產出「5 題變形驗收小測驗」</h3>
+          </div>
+          <button type="button" onclick="copyTextById('p-quiz', this)" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors">一鍵複製</button>
+        </div>
+        <div class="p-5 bg-slate-50/70">
+          <pre id="p-quiz" class="text-xs sm:text-sm text-slate-700 whitespace-pre-wrap font-sans leading-relaxed">請只根據我目前勾選的錯題來源，優先針對標記為 A 與 D 的核心盲點，設計一份「5 題變形驗收小測驗」。
+
+【出題原則】
+1. 絕對禁止照抄原題！必須「更換數字、情境、句子或問法」，但精準測試同一個核心盲點。
+2. 難度貼合台灣國一段考水準，題型以選擇題或簡短計算/填空題為主，讓學生能在 5～10 分鐘內寫完。
+3. 題目與解答必須完全分開，請先列出完整的 5 題題目，中間加上明顯分隔線後，再於最下方提供答案與解析。
+
+【解答與解析格式】
+每題解析請控制在 3 行以內，包含：
+- 正確答案
+- 對應盲點（一句話指出這題是在抓本週哪個容易踩的雷）
+- 關鍵解題步驟</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: 複習流程與分工指南 -->
+    <!-- ========================================================= -->
+    <section id="tab-guide" class="tab-panel hidden space-y-6">
+
+      <!-- 1. NotebookLM Architecture & Exam Handout Strategy (NEW) -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-sm space-y-5">
+        <div>
+          <h2 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+            <span class="w-2 h-5 rounded-full bg-emerald-600 inline-block"></span>
+            一、NotebookLM 分科筆記本架構與段考講義策略
+          </h2>
+          <p class="text-xs text-slate-500">核心心法：平時每週只丟錯題維持「高信噪比」，段考前再一鍵彙整成個人化衝刺講義。</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-4">
+            <div class="text-xs font-bold text-indigo-700 mb-1">1. 為什麼要「一科一個獨立筆記本」？</div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">建立 5 個獨立筆記本（數學、自然、英文、國文、社會），一學期累積十幾個檔案時左側勾選依然清爽不眼花，且能一路沿用到國三會考，段考前跨週統計慣性錯誤也更精準。</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-4">
+            <div class="text-xs font-bold text-indigo-700 mb-1">2. 平時只丟錯題檔，段考前兩種講義生成法</div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">平時只丟 <code class="text-xs bg-white px-1 py-0.5 rounded border">.md</code> 錯題檔避免講義稀釋語音焦點；段考前全選本學期錯題，可<strong>純靠錯題＋課綱指令自動補齊骨架</strong>，或採用<strong>雙來源勾選法（錯題全選＋單元講義 PDF）</strong>。</p>
+          </div>
+          <div class="rounded-xl bg-emerald-50/60 border border-emerald-200/80 p-4">
+            <div class="text-xs font-bold text-emerald-800 mb-1">3. 考前兩週段考講義使用節奏</div>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-1 leading-relaxed">
+              <li><strong>第 10–7 天</strong>：精讀並遮住解析重做「改編實戰例題」。</li>
+              <li><strong>第 3–2 天</strong>：只看踩雷對照表，用螢光筆劃掉已懂項目。</li>
+              <li><strong>當天早自習</strong>：只看最後一頁「10 條防呆紅線」。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Weekly Batch 3-Step Method -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-sm">
+        <h2 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
+          <span class="w-2 h-5 rounded-full bg-indigo-600 inline-block"></span>
+          二、線上題庫「週批次 3 步驟」實戰法
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-4">
+            <div class="text-xs font-bold text-indigo-600 mb-1">STEP 1｜家長週末批次匯出（5–10 分鐘）</div>
+            <p class="text-sm text-slate-700 leading-relaxed">一次把本週線上題庫錯題截圖或複製，用<strong>指令 A</strong> 丟給 Gemini 整理成乾淨的題目清單，貼入分頁 1。</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-4">
+            <div class="text-xs font-bold text-indigo-600 mb-1">STEP 2｜孩子 5 分鐘點選快篩（零打字）</div>
+            <p class="text-sm text-slate-700 leading-relaxed">開啟「孩子專注模式」，不問「當初怎麼錯」，改問<strong>「現在重看，是踩到 A/B/C/D 哪個雷？」</strong>快速點完。</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-4">
+            <div class="text-xs font-bold text-indigo-600 mb-1">STEP 3｜匯出送進 NotebookLM（2 分鐘）</div>
+            <p class="text-sm text-slate-700 leading-relaxed">一鍵下載帶聚焦指示的標準檔名 `.md` 檔上傳對應科目筆記本，產出語音、1 頁講義與 5 題測驗。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 5-Step Weekly Review Cycle + Subject Ratio -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-sm space-y-5">
+        <div>
+          <h2 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+            <span class="w-2 h-5 rounded-full bg-indigo-600 inline-block"></span>
+            三、國一生 5 步驟複習循環與各科比重
+          </h2>
+          <p class="text-xs text-slate-500">核心原則：縮短被動看書時間，把力氣花在「寫題目抓漏」與「間隔驗收」。</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-3">
+          <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50/50">
+            <div class="text-xs font-bold text-slate-500">步驟 1｜平日</div>
+            <div class="text-sm font-bold text-slate-900 mt-1">快速掃描課本</div>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">10–15 分鐘看標題、公式與例題，建立地圖即停。</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50/50">
+            <div class="text-xs font-bold text-slate-500">步驟 2｜平日</div>
+            <div class="text-sm font-bold text-slate-900 mt-1">限時小量刷題</div>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">10–15 題不翻書作答，用猜的題目順手記下。</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50/50">
+            <div class="text-xs font-bold text-slate-500">步驟 3｜週末</div>
+            <div class="text-sm font-bold text-slate-900 mt-1">5 分鐘快篩標記</div>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">由孩子在本工具點選 A/B/C/D，分出真盲點與粗心。</p>
+          </div>
+          <div class="rounded-xl border border-indigo-200 p-3.5 bg-indigo-50/40">
+            <div class="text-xs font-bold text-indigo-600">步驟 4｜週末</div>
+      <!-- 4. AI vs Child Boundaries + 3 Red Flags + 70/30 Rule -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-2 h-5 rounded-full bg-indigo-600 inline-block"></span>
+            四、AI 與孩子的 4 階段分工（70/30 階段性放手原則）
+          </h2>
+          <span class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">外包行政摩擦力 70%｜保留認知摩擦力 30%</span>
+        </div>
+
+        <div class="overflow-x-auto border border-slate-200/80 rounded-xl">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 border-b border-slate-200/80">
+                <th class="py-2.5 px-4 font-semibold whitespace-nowrap">科目類型</th>
+                <th class="py-2.5 px-4 font-semibold whitespace-nowrap">看書 vs. 寫題</th>
+                <th class="py-2.5 px-4 font-semibold">複習重點</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr>
+                <td class="py-2.5 px-4 font-semibold text-slate-900 whitespace-nowrap">數學、自然</td>
+                <td class="py-2.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 text-xs font-semibold">20% ／ 80%</span></td>
+                <td class="py-2.5 px-4 text-slate-600 text-xs sm:text-sm">看懂例題推導即可，大量抓出移項、正負號與實驗變因盲點。</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-semibold text-slate-900 whitespace-nowrap">英文</td>
+                <td class="py-2.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-sky-50 text-sky-700 text-xs font-semibold">40% ／ 60%</span></td>
+                <td class="py-2.5 px-4 text-slate-600 text-xs sm:text-sm">確認核心句型與時態變化，寫題抓三單、介系詞與單字盲點。</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-semibold text-slate-900 whitespace-nowrap">國文、社會</td>
+                <td class="py-2.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700 text-xs font-semibold">50% ／ 50%</span></td>
+                <td class="py-2.5 px-4 text-slate-600 text-xs sm:text-sm">先理順脈絡與時間軸，寫題抓張冠李戴的細節與閱讀陷阱。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. AI vs Child Boundaries + 3 Red Flags -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-sm space-y-5">
+        <div>
+          <h2 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+            <span class="w-2 h-5 rounded-full bg-indigo-600 inline-block"></span>
+            三、AI 與孩子的 4 階段分工（外包行政摩擦力，保留認知摩擦力）
+          </h2>
+        </div>
+
+        <div class="overflow-x-auto border border-slate-200/80 rounded-xl">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 border-b border-slate-200/80">
+                <th class="py-2.5 px-4 font-semibold whitespace-nowrap">階段</th>
+                <th class="py-2.5 px-4 font-semibold text-indigo-700">AI 負責（降摩擦）</th>
+                <th class="py-2.5 px-4 font-semibold text-emerald-700">孩子負責（真內化）</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
+              <tr>
+                <td class="py-2.5 px-4 font-semibold text-slate-900 whitespace-nowrap">1. 抓題建檔</td>
+                <td class="py-2.5 px-4 text-slate-600">Gemini 截圖轉文字、套模板</td>
+                <td class="py-2.5 px-4 text-slate-600">親手點選 A/B/C/D 錯因標籤</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-semibold text-slate-900 whitespace-nowrap">2. 歸納盲點</td>
+                <td class="py-2.5 px-4 text-slate-600">NotebookLM 跨週聚類重複弱點</td>
+                <td class="py-2.5 px-4 text-slate-600">核對講義，圈出真的卡住的觀念</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-semibold text-slate-900 whitespace-nowrap">3. 觀念導正</td>
+                <td class="py-2.5 px-4 text-slate-600">NotebookLM 幽默語音講解</td>
+                <td class="py-2.5 px-4 text-slate-600">聽完關畫面，用自己的話寫 1 句防呆</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-semibold text-slate-900 whitespace-nowrap">4. 驗收淘汰</td>
+                <td class="py-2.5 px-4 text-slate-600">改數字換問法產出 5 題變形測驗</td>
+                <td class="py-2.5 px-4 text-slate-600">隔 1–2 天不看講義獨立重寫並結案</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          <div class="rounded-xl bg-rose-50/60 border border-rose-200/80 p-4">
+            <div class="text-xs font-bold text-rose-700 mb-1">紅線警訊 1｜當背景 Podcast 聽</div>
+            <p class="text-xs text-slate-600 leading-relaxed">聽完頻頻點頭說懂了，但語音一停卻舉不出任何一個剛才提到的盲點。</p>
+          </div>
+          <div class="rounded-xl bg-rose-50/60 border border-rose-200/80 p-4">
+            <div class="text-xs font-bold text-rose-700 mb-1">紅線警訊 2｜失去卡關耐受力</div>
+            <p class="text-xs text-slate-600 leading-relaxed">寫變形題連思考 1 分鐘都不願意，立刻想看詳解或重聽語音。</p>
+          </div>
+          <div class="rounded-xl bg-rose-50/60 border border-rose-200/80 p-4">
+            <div class="text-xs font-bold text-rose-700 mb-1">紅線警訊 3｜變成家長的專案</div>
+            <p class="text-xs text-slate-600 leading-relaxed">只有家長在整理，孩子連點選分類都沒參與，對自己的弱點毫無感覺。</p>
+          </div>
+        </div>
+      </div>
+      <!-- 5. 5-Subject A/B/C/D Reference Table -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-sm">
+        <h2 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+          <span class="w-2 h-5 rounded-full bg-indigo-600 inline-block"></span>
+          五、5 科 A/B/C/D 錯因對照總表
+        </h2>
+        <div class="overflow-x-auto border border-slate-200/80 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 border-b border-slate-200/80">
+                <th class="py-2.5 px-3.5 font-semibold whitespace-nowrap">科目</th>
+                <th class="py-2.5 px-3.5 font-semibold text-rose-700">A（核心觀念）</th>
+                <th class="py-2.5 px-3.5 font-semibold text-slate-700">B（漏看陷阱）</th>
+                <th class="py-2.5 px-3.5 font-semibold text-amber-700">C（科目專屬基礎失誤）</th>
+                <th class="py-2.5 px-3.5 font-semibold text-purple-700">D（題意／用猜的）</th>
+              </tr>
+            </thead>
+            <tbody id="all-subjects-table" class="divide-y divide-slate-100">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200/80 bg-white py-4 mt-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center text-xs text-slate-500">
+      國一 AI 錯題快篩與複習工作台｜所有分類進度自動暫存於本機瀏覽器
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================
+    // 1. Subject Configurations & Sample Questions
+    // =========================================================
+    const SUBJECT_CONFIG = {
+      math: {
+        name: '數學',
+        defaultUnit: '一元一次方程式',
+        tags: {
+          A: { title: '觀念/公式歪', desc: '規則搞錯' },
+          B: { title: '漏看題目陷阱', desc: '眼殘/單位/負號' },
+          C: { title: '計算/移項錯', desc: '列式對但算錯' },
+          D: { title: '題意不懂/用猜的', desc: '不知怎麼列式' }
+        },
+        samples: [
+          { question: '解方程式 3(x - 2) = 2x + 4，則 x = ？ (A) 2 (B) 6 (C) 10 (D) -2', answer: 'C', wrong: 'B（算成 3x - 2 = 2x + 4）' },
+          { question: '數線上 A(-3) 與 B(5) 兩點之間的距離為何？ (A) 2 (B) -8 (C) 8 (D) -2', answer: 'C', wrong: 'A（直接算 5 + (-3)）' },
+          { question: '某數的 3 倍減去 5 等於某數加上 7，若設某數為 x，則下列列式何者正確？ (A) 3x - 5 = x + 7 (B) 3(x - 5) = x + 7', answer: 'A', wrong: 'B' }
+        ]
+      },
+      science: {
+        name: '自然',
+        defaultUnit: '生物的組成與細胞',
+        tags: {
+          A: { title: '觀念/名詞混淆', desc: '規則/機制搞混' },
+          B: { title: '漏看題目陷阱', desc: '看錯行/漏看否定字' },
+          C: { title: '計算/數據換算錯', desc: '倍率/公式算錯' },
+          D: { title: '題意不懂/用猜的', desc: '實驗設計看不懂' }
+        },
+        samples: [
+          { question: '下列哪一個選項「不是」生物的特徵？ (A) 感應 (B) 繁殖 (C) 燃燒 (D) 代謝', answer: 'C', wrong: 'A' },
+          { question: '使用複式顯微鏡觀察時，若視野中的影像偏向右上方，應將玻片往哪個方向移動？ (A) 左下方 (B) 右上方 (C) 左上方 (D) 右下方', answer: 'B', wrong: 'A' },
+          { question: '目鏡 10X 搭配物鏡 40X 觀察細胞時，總放大倍率為多少倍？ (A) 50 倍 (B) 400 倍 (C) 4 倍 (D) 30 倍', answer: 'B', wrong: 'A' }
+        ]
+      },
+      english: {
+        name: '英文',
+        defaultUnit: '現在簡單式與日常習慣',
+        tags: {
+          A: { title: '文法/時態歪', desc: '三單/時態/介系詞' },
+          B: { title: '漏看題目陷阱', desc: '單複數/否定字/大小寫' },
+          C: { title: '單字片語/拼字', desc: '關鍵字不熟/拼錯' },
+          D: { title: '題意不懂/用猜的', desc: '整句讀不懂' }
+        },
+        samples: [
+          { question: 'My brother ______ to school by bus every morning. (A) go (B) goes (C) going (D) is go', answer: 'B', wrong: 'A' },
+          { question: 'There ______ two apples and a banana on the table. (A) is (B) are (C) am (D) be', answer: 'B', wrong: 'A' },
+          { question: 'A: ______ does your father do? B: He is a doctor. (A) Who (B) Where (C) What (D) How', answer: 'C', wrong: 'A' }
+        ]
+      },
+      chinese: {
+        name: '國文',
+        defaultUnit: '雅量與絕句選',
+        tags: {
+          A: { title: '文意/修辭觀念歪', desc: '主旨/修辭判斷錯' },
+          B: { title: '漏看題目陷阱', desc: '沒看到不正確/跳讀' },
+          C: { title: '字音字形/成語', desc: '讀音字形/成語誤用' },
+          D: { title: '題意不懂/用猜的', desc: '文言文/長文讀不懂' }
+        },
+        samples: [
+          { question: '下列哪一組「」中的字，讀音完全相同？ (A)「撒」嬌／「撒」網 (B)「供」應／「供」奉 (C)「差」別／參「差」', answer: 'B', wrong: 'A' },
+          { question: '關於〈登鸛雀樓〉一詩的敘述，下列何者「錯誤」？ (A) 是一首五言絕句 (B) 末兩句比喻站得高看得遠 (C) 全詩共有四個韻腳', answer: 'C', wrong: 'B' },
+          { question: '「人與人之間，偶有摩擦，往往都是由於缺乏那分雅量的緣故。」這句話的主旨為何？', answer: '懂得尊重與包容不同看法', wrong: '每個人喜歡的布料不同' }
+        ]
+      },
+      social: {
+        name: '社會',
+        defaultUnit: '臺灣史前文化與地理座標',
+        tags: {
+          A: { title: '因果/制度觀念歪', desc: '歷史脈絡/地理原理混' },
+          B: { title: '漏看題目陷阱', desc: '漏看條件/看錯座標' },
+          C: { title: '人時地物張冠李戴', desc: '年代/人物/地點背反' },
+          D: { title: '題意不懂/用猜的', desc: '情境/地圖資訊推論錯' }
+        },
+        samples: [
+          { question: '臺灣哪一個史前文化已經進入金屬器時代，並出現煉鐵作坊與玻璃珠？ (A) 長濱文化 (B) 卑南文化 (C) 十三行文化 (D) 圓山文化', answer: 'C', wrong: 'B' },
+          { question: '若某地位於東經 121 度、北緯 25 度，往正西方移動 10 度後，其經度會變成？ (A) 東經 131 度 (B) 東經 111 度 (C) 西經 111 度', answer: 'B', wrong: 'A' },
+          { question: '十七世紀荷蘭人在臺灣南部建立熱蘭遮城，主要目的是作為什麼基地？ (A) 傳教中心 (B) 國際轉口貿易基地 (C) 農業開墾中心', answer: 'B', wrong: 'C' }
+        ]
+      }
+    };
+
+    const STORAGE_KEY = 'g7_ai_error_workbench_v3';
+
+    // Application State
+    let state = {
+      subject: 'math',
+      semester: '7上',
+      week: 'W15',
+      unit: '一元一次方程式',
+      focusMode: false,
+      importCollapsed: false,
+      questions: [] // { id, question, answer, wrong, tag: 'A'|'B'|'C'|'D'|null, note: '' }
+    };
+
+    let clearConfirmPending = false;
+    let clearConfirmTimer = null;
+
+    // =========================================================
+    // 2. LocalStorage Persistence
+    // =========================================================
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && SUBJECT_CONFIG[parsed.subject]) {
+            state = { ...state, ...parsed };
+          }
+        }
+      } catch (e) {
+        // Fallback to default state
+      }
+    }
+
+    // =========================================================
+    // 3. Toast & Clipboard Helpers
+    // =========================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2200);
+    }
+
+    function copyRawText(text, btnEl) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製到剪貼簿！');
+        if (btnEl) {
+          const orig = btnEl.textContent;
+          btnEl.textContent = '已複製！';
+          setTimeout(() => { btnEl.textContent = orig; }, 1400);
+        }
+      } catch (e) {
+        showToast('複製失敗，請手動選取');
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+
+    function copyTextById(id, btnEl) {
+      const el = document.getElementById(id);
+      if (el) copyRawText(el.textContent, btnEl);
+    }
+
+    // =========================================================
+    // 4. Tab Navigation
+    // =========================================================
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('bg-indigo-50', 'text-indigo-700', 'font-semibold');
+          b.classList.add('text-slate-600', 'hover:bg-slate-100', 'font-medium');
+        });
+        btn.classList.remove('text-slate-600', 'hover:bg-slate-100', 'font-medium');
+        btn.classList.add('bg-indigo-50', 'text-indigo-700', 'font-semibold');
+
+        document.querySelectorAll('.tab-panel').forEach(p => {
+          p.id === `tab-${target}` ? p.classList.remove('hidden') : p.classList.add('hidden');
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // =========================================================
+    // 5. Subject Switcher & Legend Rendering
+    // =========================================================
+    function setSubject(subKey) {
+      if (!SUBJECT_CONFIG[subKey]) return;
+      const oldDefault = SUBJECT_CONFIG[state.subject].defaultUnit;
+      state.subject = subKey;
+      if (!state.unit || state.unit === oldDefault) {
+        state.unit = SUBJECT_CONFIG[subKey].defaultUnit;
+        document.getElementById('meta-unit').value = state.unit;
+      }
+      // Also sync exam handout subject input if user hasn't customized it away from subject names
+      const examSubInput = document.getElementById('exam-sub');
+      if (examSubInput) {
+        examSubInput.value = SUBJECT_CONFIG[subKey].name;
+        updateExamPrompt();
+      }
+      saveState();
+      renderAll();
+      showToast(`已切換至「${SUBJECT_CONFIG[subKey].name}」錯因標籤`);
+    }
+
+    function renderSubjectSwitcher() {
+      const container = document.getElementById('subject-buttons');
+      container.innerHTML = Object.entries(SUBJECT_CONFIG).map(([key, cfg]) => {
+        const active = key === state.subject;
+        return `<button type="button" onclick="setSubject('${key}')" class="px-4 py-2 rounded-xl text-sm font-semibold transition-all border ${
+          active
+            ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+            : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+        }">${cfg.name}</button>`;
+      }).join('');
+
+      const tags = SUBJECT_CONFIG[state.subject].tags;
+      const colors = {
+        A: 'bg-rose-50/70 border-rose-200/70 text-rose-800',
+        B: 'bg-slate-100/80 border-slate-200 text-slate-700',
+        C: 'bg-amber-50/70 border-amber-200/70 text-amber-800',
+        D: 'bg-purple-50/70 border-purple-200/70 text-purple-800'
+      };
+      document.getElementById('subject-legend').innerHTML = ['A', 'B', 'C', 'D'].map(code => `
+        <div class="rounded-xl border px-3 py-2 text-xs ${colors[code]}">
+          <span class="font-bold mr-1">${code}</span>
+          <span class="font-semibold">${tags[code].title}</span>
+          <span class="opacity-80 block sm:inline sm:ml-1">（${tags[code].desc}）</span>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================
+    // 6. Focus Mode & Import Collapse
+    // =========================================================
+    function toggleFocusMode() {
+      state.focusMode = !state.focusMode;
+      saveState();
+      applyFocusModeUI();
+      showToast(state.focusMode ? '已開啟孩子專注模式（隱藏家長匯入區）' : '已關閉專注模式');
+    }
+
+    function applyFocusModeUI() {
+      const importSec = document.getElementById('parent-import-section');
+      const btn = document.getElementById('focus-mode-btn');
+      const dot = document.getElementById('focus-dot');
+      const label = document.getElementById('focus-label');
+
+      if (state.focusMode) {
+        importSec.classList.add('hidden');
+        btn.classList.remove('bg-white', 'border-slate-200', 'text-slate-700');
+        btn.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-800');
+        dot.classList.remove('bg-slate-300');
+        dot.classList.add('bg-emerald-500');
+        label.textContent = '孩子專注模式：開啟中';
+      } else {
+        importSec.classList.remove('hidden');
+        btn.classList.add('bg-white', 'border-slate-200', 'text-slate-700');
+        btn.classList.remove('bg-emerald-50', 'border-emerald-300', 'text-emerald-800');
+        dot.classList.add('bg-slate-300');
+        dot.classList.remove('bg-emerald-500');
+        label.textContent = '開啟孩子專注模式';
+      }
+    }
+
+    function toggleImportCollapse() {
+      state.importCollapsed = !state.importCollapsed;
+      saveState();
+      applyImportCollapseUI();
+    }
+
+    function applyImportCollapseUI() {
+      const body = document.getElementById('import-body');
+      const chev = document.getElementById('import-chevron');
+      if (state.importCollapsed) {
+        body.classList.add('hidden');
+        chev.classList.add('-rotate-90');
+      } else {
+        body.classList.remove('hidden');
+        chev.classList.remove('-rotate-90');
+      }
+    }
+
+    function updateMeta() {
+      state.semester = document.getElementById('meta-semester').value.trim();
+      state.week = document.getElementById('meta-week').value.trim();
+      state.unit = document.getElementById('meta-unit').value.trim();
+      saveState();
+      updateFilenamePreview();
+      renderMarkdownPreviewIfVisible();
+    }
+
+    function getExportFilename() {
+      const sem = state.semester || '7上';
+      const subName = SUBJECT_CONFIG[state.subject].name;
+      const week = state.week || 'W15';
+      const unit = state.unit || SUBJECT_CONFIG[state.subject].defaultUnit;
+      return `${sem}_${week}_${subName}_${unit}.md`.replace(/[\\/:*?"<>|]/g, '_');
+    }
+
+    function updateFilenamePreview() {
+      const el = document.getElementById('filename-preview');
+      if (el) el.textContent = getExportFilename();
+    }
+
+    // =========================================================
+    // 6.5 Live Exam Handout Prompt Updater
+    // =========================================================
+    function updateExamPrompt() {
+      const semEl = document.getElementById('exam-sem');
+      const subEl = document.getElementById('exam-sub');
+      const rangeEl = document.getElementById('exam-range');
+      const outEl = document.getElementById('p-exam-handout');
+      if (!semEl || !subEl || !rangeEl || !outEl) return;
+
+      const sem = semEl.value.trim() || '國一上';
+      const sub = subEl.value.trim() || '數學';
+      const range = rangeEl.value.trim() || '第 1 章到第 3 章';
+
+      outEl.textContent = `請根據我目前勾選的所有錯題來源，並對照台灣【${sem}】【${sub}】【${range}】的完整課綱範圍，為一位國一學生編寫一份「個人化段考弱點復習講義」。
+
+【核心編排原則：課綱骨架補齊＋80/20 火力分配】
+1. 結構上請依照「${range}」的課綱單元順序由淺入深編排，確保考前知識地圖完整：
+   - 錯題裡【從未出現過】的課綱基礎重點：請用精簡條列大綱補齊骨架（每個概念 1～2 句口訣或公式帶過即可），防止冷門考點變成盲區。
+   - 錯題裡【重複出錯】或標記為【A 觀念歪 / D 題意不懂】的盲點：必須佔據整份講義 80% 的篇幅，展開深度解析、易混淆對比與實戰防呆步驟。
+2. 語氣貼近台灣國一課綱與老師考前叮嚀，直白、好讀、條理分明。
+
+【講義架構】
+一、考前弱點診斷雷達（跨週慣性錯誤統計）
+統計這幾週錯題中重複出現最多次的 3～5 個「高風險核心盲點」，標註它們分別出現在哪個單元，以及孩子最常想歪的思考路徑。
+
+二、各單元重點與盲點精講（依章節順序）
+針對每個單元，依序列出：
+1. 【單元核心地圖】：用條列式列出本單元必考的公式、規則或脈絡（補齊課綱骨架）。
+2. 【個人化踩雷對照表】：用 Markdown 表格整理本單元出現過的錯題盲點，欄位為：【易錯考點】、【你當時怎麼想歪的】、【正確破題第一步】。
+3. 【改編實戰例題】（每單元 1～2 題）：根據錯題本的弱點，改數字或換問法設計代表性例題，並附上「解題關鍵動作」與「防呆檢查點」。
+
+三、進考場前 15 分鐘：個人專屬 10 條防呆紅線
+濃縮整份講義，寫出 10 條考前最後一秒必看的檢查清單（例如：「看到題目問『何者錯誤』，立刻用筆把『錯誤』圈起來」）。`;
+    }
+
+    // =========================================================
+    // 7. Batch Parser & Manual Add
+    // =========================================================
+    function loadSampleQuestions() {
+      const samples = SUBJECT_CONFIG[state.subject].samples;
+      const formatted = samples.map((s, idx) =>
+        `### Q${idx + 1}\n- 題目：${s.question}\n- 正解：${s.answer}\n- 學生錯答：${s.wrong}`
+      ).join('\n\n');
+      document.getElementById('batch-input').value = formatted;
+      parseBatchInput();
+    }
+
+    function parseBatchInput() {
+      const raw = document.getElementById('batch-input').value.trim();
+      if (!raw) {
+        showToast('請先貼上錯題文字，或點擊載入範例');
+        return;
+      }
+
+      // Split blocks by ### Q, Q1., 1., or double newlines
+      let blocks = [];
+      if (/^#{1,3}\s*Q?\d+/im.test(raw)) {
+        blocks = raw.split(/(?=^#{1,3}\s*Q?\d+)/im).map(b => b.trim()).filter(Boolean);
+      } else if (/^\d+[\.、\)]\s+/m.test(raw)) {
+        blocks = raw.split(/(?=^\d+[\.、\)]\s+)/m).map(b => b.trim()).filter(Boolean);
+      } else {
+        blocks = raw.split(/\n\s*\n/).map(b => b.trim()).filter(Boolean);
+      }
+
+      const parsed = [];
+      blocks.forEach(block => {
+        const lines = block.split('\n').map(l => l.trim()).filter(Boolean);
+        let question = '';
+        let answer = '';
+        let wrong = '';
+
+        lines.forEach(line => {
+          // Skip pure heading like ### Q1
+          if (/^#{1,3}\s*Q?\d+\s*$/i.test(line)) return;
+
+          const qMatch = line.match(/^[-*•]?\s*\*?\*?題目\*?\*?[:：]\s*(.+)/);
+          const aMatch = line.match(/^[-*•]?\s*\*?\*?(?:正解|正確答案|答案)\*?\*?[:：]\s*(.+)/);
+          const wMatch = line.match(/^[-*•]?\s*\*?\*?(?:學生錯答|錯答|學生答案|原本錯答)\*?\*?[:：]\s*(.+)/);
+
+          if (qMatch) {
+            question = qMatch[1].trim();
+          } else if (aMatch) {
+            answer = aMatch[1].trim();
+          } else if (wMatch) {
+            wrong = wMatch[1].trim();
+          } else {
+            // Fallback: append to question if not yet matched
+            const cleaned = line.replace(/^\d+[\.、\)]\s+/, '').trim();
+            if (cleaned) {
+              question = question ? `${question} ${cleaned}` : cleaned;
+            }
+          }
+        });
+
+        if (question) {
+          parsed.push({
+            id: Date.now() + Math.random(),
+            question,
+            answer: answer || '未標示',
+            wrong: wrong || '未標示',
+            tag: null,
+            note: ''
+          });
+        }
+      });
+
+      if (parsed.length === 0) {
+        showToast('無法解析出題目，請檢查格式');
+        return;
+      }
+
+      state.questions = [...state.questions, ...parsed];
+      document.getElementById('batch-input').value = '';
+      saveState();
+      renderAll();
+      showToast(`成功解析並加入 ${parsed.length} 題！`);
+    }
+
+    function toggleManualForm() {
+      const box = document.getElementById('manual-add-box');
+      box.classList.toggle('hidden');
+      if (!box.classList.contains('hidden')) {
+        document.getElementById('m-question').focus();
+      }
+    }
+
+    function addManualQuestion() {
+      const q = document.getElementById('m-question').value.trim();
+      const a = document.getElementById('m-answer').value.trim();
+      const w = document.getElementById('m-wrong').value.trim();
+      if (!q) {
+        showToast('請輸入題目內容');
+        return;
+      }
+      state.questions.push({
+        id: Date.now() + Math.random(),
+        question: q,
+        answer: a || '未標示',
+        wrong: w || '未標示',
+        tag: null,
+        note: ''
+      });
+      document.getElementById('m-question').value = '';
+      document.getElementById('m-answer').value = '';
+      document.getElementById('m-wrong').value = '';
+      document.getElementById('manual-add-box').classList.add('hidden');
+      saveState();
+      renderAll();
+      showToast('已新增 1 題！');
+    }
+
+    function requestClearAll() {
+      const btn = document.getElementById('clear-all-btn');
+      if (!clearConfirmPending) {
+        clearConfirmPending = true;
+        btn.textContent = '再點一次確認清空';
+        btn.classList.add('bg-rose-100');
+        clearTimeout(clearConfirmTimer);
+        clearConfirmTimer = setTimeout(() => {
+          clearConfirmPending = false;
+          btn.textContent = '清空全部題目';
+          btn.classList.remove('bg-rose-100');
+        }, 3000);
+      } else {
+        clearConfirmPending = false;
+        clearTimeout(clearConfirmTimer);
+        btn.textContent = '清空全部題目';
+        btn.classList.remove('bg-rose-100');
+        state.questions = [];
+        saveState();
+        renderAll();
+        showToast('已清空全部錯題');
+      }
+    }
+
+    // =========================================================
+    // 8. Question Cards & Child Tagging
+    // =========================================================
+    function selectTag(id, tagCode) {
+      const item = state.questions.find(q => q.id === id);
+      if (!item) return;
+      item.tag = item.tag === tagCode ? null : tagCode;
+      saveState();
+      renderCards();
+      renderStats();
+      renderMarkdownPreviewIfVisible();
+    }
+
+    function updateNote(id, val) {
+      const item = state.questions.find(q => q.id === id);
+      if (!item) return;
+      item.note = val;
+      saveState();
+      renderMarkdownPreviewIfVisible();
+    }
+
+    function deleteQuestion(id) {
+      state.questions = state.questions.filter(q => q.id !== id);
+      saveState();
+      renderAll();
+      showToast('已刪除該題');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderCards() {
+      const container = document.getElementById('cards-container');
+      const total = state.questions.length;
+      const done = state.questions.filter(q => q.tag).length;
+
+      // Update Progress
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      document.getElementById('progress-text').textContent = `已完成分類 ${done} / ${total} 題`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+
+      const encourageEl = document.getElementById('encourage-msg');
+      if (total === 0) {
+        encourageEl.textContent = '尚未匯入錯題，請點擊上方「載入本科目範例錯題」或貼上 Gemini 整理好的錯題。';
+      } else if (done === 0) {
+        encourageEl.textContent = '不用回想當初怎麼錯，現在重看一題 15 秒，點一下最符合的代號就好！';
+      } else if (done < total) {
+        encourageEl.textContent = `很棒！已經完成 ${done} 題，剩下 ${total - done} 題就收工了！`;
+      } else {
+        encourageEl.textContent = '🎉 全部快篩完成！直接到下方「步驟 3」下載 .md 檔上傳 NotebookLM 吧！';
+      }
+
+      if (total === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center">
+            <p class="text-sm text-slate-500">目前還沒有錯題卡片</p>
+            <button type="button" onclick="loadSampleQuestions()" class="mt-3 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-sm font-semibold transition-colors">
+              載入「${SUBJECT_CONFIG[state.subject].name}」範例錯題試用
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const tags = SUBJECT_CONFIG[state.subject].tags;
+      const btnStyles = {
+        A: {
+          idle: 'bg-rose-50/50 border-rose-200/80 text-rose-900 hover:bg-rose-100/70',
+          active: 'bg-rose-600 border-rose-600 text-white shadow-sm ring-2 ring-rose-200'
+        },
+        B: {
+          idle: 'bg-slate-50 border-slate-200 text-slate-800 hover:bg-slate-100',
+          active: 'bg-slate-700 border-slate-700 text-white shadow-sm ring-2 ring-slate-200'
+        },
+        C: {
+          idle: 'bg-amber-50/50 border-amber-200/80 text-amber-900 hover:bg-amber-100/70',
+          active: 'bg-amber-500 border-amber-500 text-white shadow-sm ring-2 ring-amber-200'
+        },
+        D: {
+          idle: 'bg-purple-50/50 border-purple-200/80 text-purple-900 hover:bg-purple-100/70',
+          active: 'bg-purple-600 border-purple-600 text-white shadow-sm ring-2 ring-purple-200'
+        }
+      };
+
+      container.innerHTML = state.questions.map((q, idx) => {
+        const isDone = Boolean(q.tag);
+        return `
+          <div class="bg-white rounded-2xl border ${isDone ? 'border-indigo-200/90' : 'border-slate-200/90'} p-5 shadow-sm transition-all">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold ${isDone ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700'}">Q${idx + 1}</span>
+                ${isDone ? `<span class="text-xs font-semibold text-emerald-600">已標記 ${q.tag}</span>` : `<span class="text-xs text-slate-400">待分類</span>`}
+              </div>
+              <button type="button" onclick="deleteQuestion(${q.id})" title="刪除此題" class="text-slate-400 hover:text-rose-500 p-1 rounded-lg hover:bg-rose-50 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+              </button>
+            </div>
+
+            <p class="text-sm sm:text-base font-medium text-slate-900 leading-relaxed mb-3.5">${escapeHtml(q.question)}</p>
+
+            <div class="flex flex-wrap items-center gap-2 mb-4 text-xs sm:text-sm">
+              <span class="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200/70">
+                <strong>正解：</strong>${escapeHtml(q.answer)}
+              </span>
+              <span class="px-3 py-1 rounded-lg bg-rose-50 text-rose-800 border border-rose-200/70">
+                <strong>原本錯答：</strong>${escapeHtml(q.wrong)}
+              </span>
+            </div>
+
+            <!-- 4 Large Touch-Friendly Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3.5">
+              ${['A', 'B', 'C', 'D'].map(code => {
+                const selected = q.tag === code;
+                const cls = selected ? btnStyles[code].active : btnStyles[code].idle;
+                return `
+                  <button type="button" onclick="selectTag(${q.id}, '${code}')" class="w-full text-left px-4 py-3 rounded-xl border transition-all flex items-center gap-3 ${cls}">
+                    <span class="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 ${selected ? 'bg-white/20 text-white' : 'bg-white/80 border border-black/5'}">${code}</span>
+                    <div class="min-w-0">
+                      <div class="text-sm font-bold leading-tight">${tags[code].title}</div>
+                      <div class="text-xs mt-0.5 ${selected ? 'text-white/90' : 'opacity-75'}">（${tags[code].desc}）</div>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Optional 1-line Note -->
+            <input type="text" value="${escapeHtml(q.note)}" oninput="updateNote(${q.id}, this.value)" placeholder="一句話備註（選填，可留空，例如：忘記負負得正）" class="w-full rounded-xl bg-slate-50 border border-slate-200/90 px-3.5 py-2 text-xs sm:text-sm text-slate-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================
+    // 9. Stats & NotebookLM Markdown Export
+    // =========================================================
+    function renderStats() {
+      const counts = { A: 0, B: 0, C: 0, D: 0 };
+      state.questions.forEach(q => {
+        if (q.tag && counts[q.tag] !== undefined) counts[q.tag]++;
+      });
+
+      document.getElementById('stat-core').innerHTML = `${counts.A + counts.D} <span class="text-xs font-medium">題</span>`;
+      document.getElementById('stat-habit').innerHTML = `${counts.B + counts.C} <span class="text-xs font-medium">題</span>`;
+
+      const tags = SUBJECT_CONFIG[state.subject].tags;
+      const badgeStyles = {
+        A: 'bg-rose-50 text-rose-700 border-rose-200/70',
+        B: 'bg-slate-100 text-slate-700 border-slate-200',
+        C: 'bg-amber-50 text-amber-700 border-amber-200/70',
+        D: 'bg-purple-50 text-purple-700 border-purple-200/70'
+      };
+
+      document.getElementById('stat-breakdown').innerHTML = ['A', 'B', 'C', 'D'].map(code => `
+        <div class="rounded-xl border p-3 ${badgeStyles[code]}">
+          <div class="text-xs font-semibold">${code} ${tags[code].title}</div>
+          <div class="text-xl font-bold mt-1">${counts[code]} <span class="text-xs font-normal">題</span></div>
+        </div>
+      `).join('');
+    }
+
+    function generateNotebookLMMarkdown() {
+      const sem = state.semester || '7上';
+      const subName = SUBJECT_CONFIG[state.subject].name;
+      const tags = SUBJECT_CONFIG[state.subject].tags;
+      const week = state.week || 'W15';
+      const unit = state.unit || SUBJECT_CONFIG[state.subject].defaultUnit;
+
+      const coreNums = [];
+      const bNums = [];
+      const cNums = [];
+
+      state.questions.forEach((q, idx) => {
+        const qNum = `Q${idx + 1}`;
+        if (q.tag === 'A' || q.tag === 'D') coreNums.push(qNum);
+        if (q.tag === 'B') bNums.push(qNum);
+        if (q.tag === 'C') cNums.push(qNum);
+      });
+
+      let md = `# ${sem}_${week}_${subName}_${unit}\n`;
+      md += `- 科目：${sem} ${subName}\n`;
+      md += `- 總題數：${state.questions.length} 題\n\n`;
+
+      md += `## 【給 NotebookLM 的聚焦指示】\n`;
+      md += `- 🔥 **核心盲點（A+D，請佔語音 80% 時間深度講解與觀念重建）**：${coreNums.length ? coreNums.join('、') : '本週無'}\n`;
+      md += `- ⚡ **科目專屬基礎提醒（C 類，請提醒關鍵記憶或計算步驟）**：${cNums.length ? cNums.join('、') : '本週無'}\n`;
+      md += `- 👀 **漏看題目陷阱（B 類，學生已懂觀念，只需在結尾用 1 分鐘快速吐槽提醒即可）**：${bNums.length ? bNums.join('、') : '本週無'}\n\n`;
+      md += `---\n\n`;
+
+      if (state.questions.length === 0) {
+        md += `（目前尚未加入任何錯題）\n`;
+      } else {
+        state.questions.forEach((q, idx) => {
+          const tagLabel = q.tag
+            ? `${q.tag} ${tags[q.tag].title}（${tags[q.tag].desc}）`
+            : '未分類';
+          const noteSuffix = q.note.trim() ? `｜備註：${q.note.trim()}` : '';
+          md += `### Q${idx + 1}\n`;
+          md += `- **題目**：${q.question}\n`;
+          md += `- **正解**：${q.answer}\n`;
+          md += `- **學生錯答**：${q.wrong}\n`;
+          md += `- **錯因分類**：${tagLabel}${noteSuffix}\n\n`;
+        });
+      }
+
+      return md.trim();
+    }
+
+    function toggleMarkdownPreview() {
+      const wrap = document.getElementById('md-preview-wrap');
+      wrap.classList.toggle('hidden');
+      if (!wrap.classList.contains('hidden')) {
+        document.getElementById('md-preview-code').textContent = generateNotebookLMMarkdown();
+      }
+    }
+
+    function renderMarkdownPreviewIfVisible() {
+      const wrap = document.getElementById('md-preview-wrap');
+      if (!wrap.classList.contains('hidden')) {
+        document.getElementById('md-preview-code').textContent = generateNotebookLMMarkdown();
+      }
+    }
+
+    function copyExportMarkdown() {
+      copyRawText(generateNotebookLMMarkdown());
+    }
+
+    function downloadExportMarkdown() {
+      const filename = getExportFilename();
+
+      const blob = new Blob([generateNotebookLMMarkdown()], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`已下載 ${filename}`);
+    }
+
+    // =========================================================
+    // 10. Render Guide Reference Table & Init
+    // =========================================================
+    function renderAllSubjectsTable() {
+      document.getElementById('all-subjects-table').innerHTML = Object.values(SUBJECT_CONFIG).map(cfg => `
+        <tr class="hover:bg-slate-50/70">
+          <td class="py-2.5 px-3.5 font-bold text-slate-900 whitespace-nowrap">${cfg.name}</td>
+          <td class="py-2.5 px-3.5 text-slate-700"><strong>${cfg.tags.A.title}</strong><span class="block text-xs text-slate-500">${cfg.tags.A.desc}</span></td>
+          <td class="py-2.5 px-3.5 text-slate-700"><strong>${cfg.tags.B.title}</strong><span class="block text-xs text-slate-500">${cfg.tags.B.desc}</span></td>
+          <td class="py-2.5 px-3.5 text-slate-700"><strong>${cfg.tags.C.title}</strong><span class="block text-xs text-slate-500">${cfg.tags.C.desc}</span></td>
+          <td class="py-2.5 px-3.5 text-slate-700"><strong>${cfg.tags.D.title}</strong><span class="block text-xs text-slate-500">${cfg.tags.D.desc}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderSubjectSwitcher();
+      updateFilenamePreview();
+      applyFocusModeUI();
+      applyImportCollapseUI();
+      renderCards();
+      renderStats();
+      renderMarkdownPreviewIfVisible();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      document.getElementById('meta-semester').value = state.semester;
+      document.getElementById('meta-week').value = state.week;
+      document.getElementById('meta-unit').value = state.unit;
+      document.getElementById('exam-sub').value = SUBJECT_CONFIG[state.subject].name;
+      updateExamPrompt();
+      renderAllSubjectsTable();
+      renderAll();
+    });
+  </script>
+</body>
+</html>

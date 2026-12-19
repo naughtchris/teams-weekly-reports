@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國一社會科・重點複習講義（本週錯題全涵蓋）</title>
+  <style>
+    :root {
+      --bg: #f0f4f8;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --geo: #0284c7;
+      --geo-light: #e0f2fe;
+      --his: #d97706;
+      --his-light: #fef3c7;
+      --civ: #059669;
+      --civ-light: #d1fae5;
+      --trap: #dc2626;
+      --trap-light: #fee2e2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .container { max-width: 920px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #fff;
+      padding: 22px 26px;
+      border-radius: 16px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.2);
+    }
+    header h1 { margin: 0 0 4px 0; font-size: 1.45rem; }
+    header .sub { font-size: 0.95rem; opacity: 0.92; }
+    .print-btn {
+      padding: 10px 18px;
+      background: #fff;
+      color: #1d4ed8;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .print-btn:hover { background: #f8fafc; }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px 26px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+      border: 1px solid #e2e8f0;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .geo .badge { background: var(--geo-light); color: var(--geo); }
+    .his .badge { background: var(--his-light); color: var(--his); }
+    .civ .badge { background: var(--civ-light); color: var(--civ); }
+
+    h2 { margin: 4px 0 16px 0; font-size: 1.3rem; }
+    .geo h2 { color: var(--geo); }
+    .his h2 { color: var(--his); }
+    .civ h2 { color: var(--civ); }
+    h3 { margin: 18px 0 8px 0; font-size: 1.05rem; color: #0f172a; border-left: 4px solid #cbd5e1; padding-left: 10px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin: 12px 0;
+    }
+    .mini-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .mini-box h4 { margin: 0 0 6px 0; font-size: 1rem; color: #0f172a; }
+    .highlight {
+      background: #fef08a;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    .trap-box {
+      background: var(--trap-light);
+      border-left: 5px solid var(--trap);
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      margin: 14px 0;
+      font-size: 0.95rem;
+    }
+    .trap-box strong { color: #991b1b; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 10px 12px;
+      text-align: left;
+    }
+    th { background: #f1f5f9; font-weight: 700; }
+    ul { margin: 6px 0 10px 0; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .print-btn { display: none; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>📖 國一社會科・重點複習講義</h1>
+        <div class="sub">週次：2026-12-07 ~ 2026-12-14 ｜ 完整涵蓋本週地理、歷史、公民錯題觀念</div>
+      </div>
+      <button class="print-btn" onclick="window.print()">🖨️ 列印 / 存成 PDF</button>
+    </header>
+
+    <!-- 地理 -->
+    <section class="card geo">
+      <span class="badge">🌍 地理 L5</span>
+      <h2>天氣與氣候</h2>
+
+      <div class="grid-2">
+        <div class="mini-box">
+          <h4>⏱️ 天氣 vs. 氣候（看時間長短）</h4>
+          <ul>
+            <li><strong>天氣</strong>：<strong>短時間</strong>（今天、這週）的變化 → 看<strong>地面天氣圖、衛星雲圖</strong>。</li>
+            <li><strong>氣候</strong>：<strong>長時間</strong>（多年統計平均）的特徵 → 看<strong>氣候圖</strong>。</li>
+            <li><strong>高雄氣候</strong>：熱帶季風氣候，<strong>夏季炎熱多雨、冬季溫暖乾爽</strong>（乾季長，利於西南部晒鹽）。</li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <h4>🧭 風向與地形影響</h4>
+          <ul>
+            <li>口訣：<span class="highlight">風從哪裡「來」，就叫什麼風</span>。</li>
+            <li><strong>東南風</strong>＝東南方吹向西北方；<strong>風向計指向西方</strong>＝吹西風。</li>
+            <li><strong>迎風坡</strong>（基隆、宜蘭迎東北季風；蘭嶼朗島／東清／野銀）風強雨多、氣溫偏低；<strong>背風坡</strong>（蘭嶼紅頭）風較弱、半穴居較淺。</li>
+            <li><strong>季風擴散實例</strong>：2 月吹東北季風，深坑大火濃煙會往<strong>西南方（新店區）</strong>吹，最遠的萬里區不受影響。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="trap-box">
+        <strong>⚠️ 考場地雷區：</strong>氣候圖看得到「月均溫、年溫差、年降水量」，但<strong>看不到「日均溫」</strong>！
+      </div>
+
+      <h3>🎈 高氣壓（H）vs. 低氣壓（L）與等壓線</h3>
+      <table>
+        <thead>
+          <tr><th>比較項目</th><th>☀️ 高氣壓（H）</th><th>🌧️ 低氣壓（L）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>氣流方向</strong></td><td>空氣冷、重 → <strong>氣流下沉</strong></td><td>空氣熱、輕 → <strong>氣流上升</strong></td></tr>
+          <tr><td><strong>天氣特徵</strong></td><td><strong>晴朗穩定</strong></td><td><strong>容易成雲致雨</strong></td></tr>
+          <tr><td><strong>氣壓變化</strong></td><td colspan="2">等壓線間距通常為 <strong>4 hPa</strong>（外圍 992 往內遞減，中心約 990 hPa 為低氣壓）；等壓線差距愈大 → <strong>風力愈強</strong>；海拔愈高（爬山高度落差大）→ 氣壓與氣溫變化愈劇烈。</td></tr>
+        </tbody>
+      </table>
+
+      <h3>🌧️ 臺灣四大降水類型</h3>
+      <ul>
+        <li><strong>對流雨</strong>：夏季午後、時間短、雨勢強、常伴隨雷電（午後西北雨）。</li>
+        <li><strong>鋒面雨</strong>：冷暖氣團交會時，<strong>暖空氣較輕</strong>沿鋒面上升。春夏之交為<strong>梅雨（滯留鋒）</strong>；冬季<strong>冷鋒</strong>過境＝<strong>氣溫驟降</strong>（1 月強烈大陸冷氣團南下，高山水氣充足時會下雪）。</li>
+        <li><strong>地形雨</strong>：暖溼空氣遇山坡抬升（如基隆、宜蘭冬季迎東北季風）。</li>
+        <li><strong>颱風雨</strong>：夏秋之交，熱帶低氣壓增強。</li>
+      </ul>
+    </section>
+
+    <!-- 歷史 -->
+    <section class="card his">
+      <span class="badge">📜 歷史 L5</span>
+      <h2>清代臺灣的拓墾與開港通商</h2>
+
+      <h3>🌊 清代四大古圳（地點 ＋ 建造者 ＋ 水圳名稱）</h3>
+      <table>
+        <thead>
+          <tr><th>📍 地區</th><th>👷 建造者</th><th>💧 水圳名稱</th><th>💡 考試重點</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>臺北盆地</strong></td><td>郭錫瑠</td><td><strong>瑠公圳</strong></td><td>位於臺北，與臺南墾號無關</td></tr>
+          <tr><td><strong>彰化地區</strong></td><td>施世榜</td><td><strong>八堡圳</strong></td><td>康熙年間屬<strong>諸羅縣</strong>；二水跑水節感念施世榜</td></tr>
+          <tr><td><strong>臺中地區</strong></td><td>張達京</td><td><strong>貓霧捒圳</strong></td><td>臺中舊地名貓霧捒</td></tr>
+          <tr><td><strong>高雄地區</strong></td><td>曹謹</td><td><strong>曹公圳</strong></td><td>「曹」對「曹」</td></tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="mini-box">
+          <h4>🚢 開港通商：<span class="highlight">北茶樟、南蔗糖</span></h4>
+          <ul>
+            <li><strong>中北部（淡水出口）</strong>：<strong>茶葉</strong>（出口最大宗）、<strong>樟腦</strong>（產量世界第一，霧峰林家林朝棟曾經營）。</li>
+            <li><strong>桃園大溪</strong>：茶葉與樟腦集散地，船隻經由<strong>淡水河</strong>（非基隆河）水運。</li>
+            <li><strong>中南部（安平、打狗出口）</strong>：<strong>蔗糖</strong>。</li>
+            <li><strong>進口商品</strong>：鴉片、紡織品。</li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <h4>📈 貿易轉折與墾號</h4>
+          <ul>
+            <li><strong>貿易轉折</strong>：約從 <strong>1875～1879 年</strong>起，臺灣對外貿易由「入超」轉為「<strong>出超</strong>」。</li>
+            <li><strong>墾號</strong>：如臺南「陳世興」（位於當時臺灣府，非淡水廳）、新竹「金廣福」，皆須經<strong>官府核准</strong>才能開墾。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 公民 -->
+    <section class="card civ">
+      <span class="badge">⚖️ 公民 L5</span>
+      <h2>校園權利與班會規則</h2>
+
+      <div class="grid-2">
+        <div class="mini-box">
+          <h4>🛡️ 校園權利、霸凌與公民德性</h4>
+          <ul>
+            <li><strong>肖像權（人格權）</strong>：塗鴉並公開張貼同學照片 ＝ 侵犯<strong>肖像權</strong>。</li>
+            <li><strong>性騷擾 vs. 性侵害</strong>：未經同意觸摸他人身體屬於<strong>性騷擾</strong>（非性侵害）。</li>
+            <li><strong>校園霸凌</strong>：應交由<strong>學校行政單位</strong>處理（或撥打防治校園霸凌專線），不應由班會決定懲處。</li>
+            <li><strong>公民德性</strong>：先仔細閱讀了解內容再參與連署，展現「<strong>審慎思考並積極參與公共事務</strong>」。</li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <h4>🎤 班會開會規則</h4>
+          <ul>
+            <li><strong>主席任務</strong>：維持秩序、<strong>賦予發言權</strong>、做提案結論。主席必須<strong>公正中立</strong>，<strong>不可引導同學支持特定意見</strong>。</li>
+            <li><strong>同票表決</strong>：對「<strong>事</strong>」表決同票時，<strong>主席可以加入投票決定</strong>。</li>
+            <li><strong>未投票者</strong>：在台下聊天不投票 ＝ <strong>視同放棄自己的權利</strong>，事後不得要求重新表決。</li>
+            <li><strong>權宜問題</strong>：用來處理會場突發狀況或秩序問題（例如：有人在台下吵架聊天影響開會）。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

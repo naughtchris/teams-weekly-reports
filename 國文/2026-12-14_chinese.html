@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國一國文科・閱讀偵探與古人角色卡（國一學生專屬）</title>
+  <style>
+    :root {
+      --bg: #fdf8f6;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --red: #e11d48;
+      --red-light: #ffe4e6;
+      --purple: #7c3aed;
+      --purple-light: #ede9fe;
+      --teal: #0d9488;
+      --teal-light: #ccfbf1;
+      --trap: #dc2626;
+      --trap-light: #fee2e2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .container { max-width: 920px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #e11d48, #f97316);
+      color: #fff;
+      padding: 24px 28px;
+      border-radius: 16px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 6px 18px rgba(225, 29, 72, 0.2);
+    }
+    header h1 { margin: 0 0 6px 0; font-size: 1.5rem; }
+    header .sub { font-size: 0.95rem; opacity: 0.92; }
+    .print-btn {
+      padding: 10px 18px;
+      background: #fff;
+      color: #be123c;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .print-btn:hover { background: #fff1f2; }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px 26px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+      border: 1px solid #f1e4e1;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .detective .badge { background: var(--red-light); color: var(--red); }
+    .heroes .badge { background: var(--purple-light); color: var(--purple); }
+    .words .badge { background: var(--teal-light); color: var(--teal); }
+
+    h2 { margin: 4px 0 16px 0; font-size: 1.3rem; }
+    .detective h2 { color: var(--red); }
+    .heroes h2 { color: var(--purple); }
+    .words h2 { color: var(--teal); }
+
+    .clue-card {
+      background: #fffafa;
+      border: 1px solid #fecdd3;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .clue-card h4 { margin: 0 0 8px 0; font-size: 1.05rem; color: #9f1239; }
+    .highlight {
+      background: #fef08a;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    .trap {
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: var(--trap-light);
+      border-left: 4px solid var(--trap);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin: 12px 0;
+    }
+    .hero-box {
+      background: #faf5ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .hero-box h4 { margin: 0 0 6px 0; color: #5b21b6; font-size: 1rem; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 10px 12px;
+      text-align: left;
+    }
+    th { background: #f1f5f9; font-weight: 700; }
+
+    .quiz-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+    }
+    .quiz-title { font-weight: 700; margin-bottom: 10px; color: #334155; }
+    .q-item { margin-bottom: 14px; }
+    .q-text { font-weight: 600; margin-bottom: 8px; }
+    .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .opt-btn {
+      padding: 6px 14px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover { background: #fff1f2; border-color: #e11d48; }
+    .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; font-weight: 700; }
+    .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+    .feedback { margin-top: 6px; font-size: 0.9rem; font-weight: 600; display: none; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .print-btn { display: none; }
+      .card { box-shadow: none; break-inside: avoid; }
+      .quiz-box { border-style: solid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>🔍 國一國文科・閱讀偵探與古人角色卡</h1>
+        <div class="sub">週次：2026-12-07 ~ 2026-12-14 ｜ 學會「回原文找線索」，閱讀測驗直接拿高分！</div>
+      </div>
+      <button class="print-btn" onclick="window.print()">🖨️ 列印 / 存成 PDF</button>
+    </header>
+
+    <!-- 閱讀偵探 -->
+    <section class="card detective">
+      <span class="badge">🕵️ 第一關：閱讀測驗破案術</span>
+      <h2>不靠猜！回文章畫出「關鍵證據」</h2>
+
+      <div class="clue-card">
+        <h4>案件 1：《浮生六記》— 蘭花為什麼枯死了？</h4>
+        <details style="margin: 8px 0; background: #fff; padding: 8px 12px; border-radius: 8px; border: 1px solid #fecdd3;">
+          <summary style="cursor: pointer; font-weight: 700; color: #be123c;">📖 點擊展開原文／段落</summary>
+          <p style="margin: 8px 0 0 0; font-size: 0.93rem;">作者長大後愛花成癖，向張蘭坡學習剪枝養節之法，最愛蘭花（取其幽香韻致）。張蘭坡臨終贈作者一盆荷瓣素心春蘭，作者在外幕游時由芸娘照顧，兩年後蘭花忽然枯萎（根白如玉、蘭芽勃然），事後才知是有人求分不得而用滾水燙死，從此誓不植蘭；改種杜鵑，雖無香但色可久玩、易剪裁，唯芸娘惜枝不忍剪而難成樹。</p>
+        </details>
+        <p>🔎 <strong>原文線索</strong>：作者愛蘭花是「<span class="highlight">取其幽香韻致也</span>」（香氣清淡、韻味脫俗）；後來蘭花枯死，是因為「<span class="highlight">有人慾分不允，故用滾湯灌殺</span>」（有人想分種被拒絕，用滾水燙死）。</p>
+        <div class="trap"><strong>⚠️ 為什麼容易選錯？</strong>「根白如玉」是蘭花枯萎後挖出來看到的樣子，<strong>不是</strong>作者愛蘭花的原因喔！</div>
+      </div>
+
+      <div class="clue-card">
+        <h4>案件 2：劉侗〈溫泉〉— 這座溫泉能治什麼病？</h4>
+        <details style="margin: 8px 0; background: #fff; padding: 8px 12px; border-radius: 8px; border: 1px solid #fecdd3;">
+          <summary style="cursor: pointer; font-weight: 700; color: #be123c;">📖 點擊展開完整原文</summary>
+          <p style="margin: 8px 0 0 0; font-size: 0.93rem;">西堂村而北，曰畫眉山。產石，墨色，浮質而膩理，入金宮眉石，亦曰黛石也。山北十里，平疇良苗，溫泉出焉。泉如湯未至沸時，甃而為池，以待浴者。泉雖溫乎其出，能藻，能蟲魚。禾黍早成，早於他之秋再旬；林後凋，草色久駐，晚於他之秋再旬。資泉之民，無苦瘍躄。泉前數武，有碧霞殿，單楹板扉。泉而東六十里，大湯山，又一溫泉。再東三里，小湯山，又一溫泉。<br><span style="color:#64748b;">（註：瘍＝瘡；躄＝瘸腿、行動不便）</span></p>
+        </details>
+        <p>🔎 <strong>原文線索</strong>：「<span class="highlight">資泉之民，無苦瘍躄</span>」＋ 註解寫「<strong>瘍＝瘡、躄＝瘸腿／行動不便</strong>」。所以答案就是「<strong>腿腳受傷、行動不便的田奶奶</strong>」！</p>
+        <div class="trap"><strong>⚠️ 偵探秘訣：</strong>文言文題目下方如果有「<strong>註解</strong>」，<strong>90% 都是考題答案的直接線索</strong>，一定要先看註解！</div>
+      </div>
+
+      <div class="clue-card">
+        <h4>案件 3：〈樂高積木〉＆〈灰面鵟鷹〉— 看清楚時間與路線</h4>
+        <details style="margin: 8px 0; background: #fff; padding: 8px 12px; border-radius: 8px; border: 1px solid #fecdd3;">
+          <summary style="cursor: pointer; font-weight: 700; color: #be123c;">📖 點擊展開〈灰面鵟鷹〉完整原文與〈樂高積木〉段落</summary>
+          <p style="margin: 8px 0 0 0; font-size: 0.93rem;"><strong>【灰面鵟鷹】</strong>灰面鵟鷹是過境臺灣的候鳥。每年十月起從日本、西伯利亞或中國東北而來，經過墾丁前往菲律賓度冬，三月再北返。春季北遷有兩條路線：一條從臺灣東南外海的蘭嶼經過琉球北上回日本；另一條從臺灣西岸通過回中國東北、北韓或日本。彰化八卦山次生林提供豐富食物來源，且山脈地形提供上升氣流助猛禽滑翔提升高度，成為重要休息站，彰化人稱「南路鷹」。</p>
+          <p style="margin: 8px 0 0 0; font-size: 0.93rem;"><strong>【樂高積木】</strong>樂高（LEGO）1932 年誕生於丹麥，名稱源自丹麥語「leg godt」（好好地玩），在拉丁文更有「Put together」（拼起來）之意。由木匠 Ole Kirk Christiansen 創立，二戰後生產塑膠積木，兒子 Godtfred 設計出可緊密扣合的圓點結構。</p>
+        </details>
+        <p>🔎 <strong>原文線索</strong>：樂高名稱來自丹麥語（好好玩）延伸到拉丁文（<span class="highlight">拼起來</span>）；灰面鵟鷹春季北遷有一條路線是「<span class="highlight">從臺灣東南外海的蘭嶼經過琉球北上</span>」，八卦山則是因為「食物豐富＋上升氣流地形」成為休息站。</p>
+      </div>
+
+      <div class="quiz-box">
+        <div class="quiz-title">⚡ 偵探小試身手（點點看！）</div>
+        <div class="q-item">
+          <div class="q-text">1. 看到文言文題目下方有註解「躄：行動不便」，這通常是什麼訊號？</div>
+          <div class="opts">
+            <button class="opt-btn" onclick="check(this, true, '答對了！🎉 註解常常就是解題的黃金線索！')">(A) 題目很可能會考這個詞的意思</button>
+            <button class="opt-btn" onclick="check(this, false, '再想一下！💡 出題老師不會平白無故給註解喔。')">(B) 只是補充知識，不會考</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 古人角色卡 -->
+    <section class="card heroes">
+      <span class="badge">🎭 第二關：國學常識・古人角色卡</span>
+      <h2>認清他們是誰，再也不會張冠李戴！</h2>
+
+      <div class="grid-2">
+        <div class="hero-box">
+          <h4>🍶 李白（詩仙）</h4>
+          <p>超愛喝酒、寫詩豪放：「狂到世人皆欲殺，醉來天子不能呼」講的就是他！</p>
+        </div>
+        <div class="hero-box">
+          <h4>🌊 屈原（愛國詩人）</h4>
+          <p>「江畔行吟憤難平，濁浪滔天掩清明」→ 在江邊散步吟詩、最後投江的是<strong>屈原</strong>（不是陶淵明喔！）。</p>
+        </div>
+        <div class="hero-box">
+          <h4>🎶 白居易（詩魔）</h4>
+          <p>代表作〈長恨歌〉、〈琵琶行〉：「童子解吟〈長恨曲〉，胡兒能唱〈琵琶篇〉」就是寫他！</p>
+        </div>
+        <div class="hero-box">
+          <h4>🏮 歐陽脩（醉翁）</h4>
+          <p><strong>醉翁亭</strong>是<strong>歐陽脩</strong>建的（不是孟浩然喔！）；「力拔山兮氣蓋世」則是西楚霸王<strong>項羽</strong>。</p>
+        </div>
+      </div>
+
+      <div class="quiz-box">
+        <div class="quiz-title">⚡ 古人配對快問快答</div>
+        <div class="q-item">
+          <div class="q-text">1. 「醉翁亭的集會活動要先取消了！」這句話最適合請哪位古人代言？</div>
+          <div class="opts">
+            <button class="opt-btn" onclick="check(this, false, '小心陷阱！💡 醉翁亭不是孟浩然建的喔。')">(A) 孟浩然</button>
+            <button class="opt-btn" onclick="check(this, true, '答對了！🎉 醉翁亭的主人就是歐陽脩！')">(B) 歐陽脩</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 一詞多義 -->
+    <section class="card words">
+      <span class="badge">🔄 第三關：一詞多義變身秀</span>
+      <h2>同一個詞，放在不同句子裡意思可能完全不同！</h2>
+
+      <table>
+        <thead>
+          <tr><th>詞語</th><th>意思 A</th><th>意思 B</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>慷慨</strong></td><td>大方不小氣（慷慨請客）</td><td>情緒激昂（發言慷慨激昂）</td></tr>
+          <tr><td><strong>背景</strong></td><td>時代環境（時代背景）</td><td>家世／靠山（家世背景顯赫）</td></tr>
+          <tr><td><strong>淋漓</strong></td><td>汗水溼透（汗水淋漓）</td><td>形容透徹（刻畫得淋漓盡致）</td></tr>
+          <tr><td><strong>反映</strong></td><td colspan="2"><span class="highlight">兩句意思相同！</span>「反映民情」＆「反映出疏離」＝ 都是「如實呈現出來」。</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <script>
+    function check(btn, isCorrect, msg) {
+      const item = btn.closest('.q-item');
+      const buttons = item.querySelectorAll('.opt-btn');
+      buttons.forEach(b => { b.classList.remove('correct', 'wrong'); });
+      btn.classList.add(isCorrect ? 'correct' : 'wrong');
+      const fb = item.querySelector('.feedback');
+      fb.textContent = msg;
+      fb.style.color = isCorrect ? '#166534' : '#991b1b';
+      fb.style.display = 'block';
+    }
+  </script>
+</body>
+</html>

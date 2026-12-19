@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NotebookLM 國中生複習 Prompt 指南</title>
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#64748b; --primary:#2563eb; --border:#e2e8f0; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:24px 16px; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    .container { max-width:900px; margin:0 auto; }
+    header { background:linear-gradient(135deg,#1e3a8a,#3b82f6); color:#fff; padding:22px 26px; border-radius:16px; margin-bottom:22px; }
+    header h1 { margin:0 0 6px 0; font-size:1.45rem; }
+    header p { margin:0; font-size:0.95rem; opacity:0.92; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px 24px; margin-bottom:18px; box-shadow:0 2px 6px rgba(0,0,0,0.03); }
+    .card-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
+    h2 { margin:0; font-size:1.15rem; color:#1e40af; }
+    .tag { font-size:0.78rem; background:#eff6ff; color:#1d4ed8; padding:3px 10px; border-radius:999px; font-weight:600; }
+    .prompt-box { background:#f1f5f9; border:1px solid #cbd5e1; border-radius:10px; padding:14px 16px; font-size:0.92rem; white-space:pre-wrap; color:#1e293b; margin:10px 0; }
+    .copy-btn { padding:7px 14px; background:var(--primary); color:#fff; border:none; border-radius:8px; cursor:pointer; font-size:0.86rem; font-weight:600; }
+    .copy-btn:hover { background:#1d4ed8; }
+    .tip { font-size:0.88rem; color:var(--muted); margin:0 0 6px 0; }
+    @media (max-width: 600px) {
+      body { padding:14px 10px; }
+      .card { padding:16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🤖 NotebookLM 國中生複習 Prompt 指南</h1>
+      <p>上傳單週或單科的 <code>.md</code> 錯題檔後，依您想產出的形式（語音／簡報／報告／網站／學習卡）複製對應 Prompt 使用。</p>
+    </header>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>🎧 1. 語音導覽（Audio Overview）</h2>
+        <span class="tag">聽覺複習・觀念釐清</span>
+      </div>
+      <p class="tip">貼在 NotebookLM「語音摘要 → 自訂」中，用活潑雙人對話帶國中生聽懂錯題：</p>
+      <div class="prompt-box" id="p1">請針對這份錯題資料，為一位國中生製作一段約 5～8 分鐘的複習語音導覽（使用繁體中文）。
+要求：
+1. 語氣親切、活潑，多用國中生熟悉的生活比喻，避免照唸課本。
+2. 不要只唸題目和選項，請重點拆解「為什麼會掉進這個陷阱」以及「下次看到哪些關鍵字就能秒選正解」。
+3. 最後請用 30 秒整理 3 個超好記的考前口訣作為結尾。</div>
+      <button class="copy-btn" onclick="copyPrompt('p1', this)">📋 複製語音 Prompt</button>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>📊 2. 簡報（Slides / 視覺化教學投影片）</h2>
+        <span class="tag">圖表整理・視覺記憶</span>
+      </div>
+      <p class="tip">請 NotebookLM 產出結構清晰的簡報內容，每頁聚焦一個核心觀念：</p>
+      <div class="prompt-box" id="p2">請根據這份錯題檔案，為國中生設計一份「考前觀念補強簡報」（繁體中文，約 8～10 頁）。
+每頁請嚴格遵守：
+1. 一頁只講一個核心觀念，標題直接點出重點結論。
+2. 內文精簡（最多 3～4 個條列重點或一張易混淆對照表），不要寫長段落。
+3. 每頁加上一個「⚠️ 考場地雷提醒」與「💡 生活聯想例子」。
+4. 最後一頁設計 3 題快問快答（附解答）作為簡報驗收。</div>
+      <button class="copy-btn" onclick="copyPrompt('p2', this)">📋 複製簡報 Prompt</button>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>📄 3. 學習報告（Report / 系統化複習講義）</h2>
+        <span class="tag">系統架構・家長共讀</span>
+      </div>
+      <p class="tip">適合產出完整的學習診斷與系統化觀念報告，方便列印或家長陪同複習：</p>
+      <div class="prompt-box" id="p3">你是一位資深國中家教老師。請根據上傳的錯題資料，撰寫一份「系統化觀念補強報告」（繁體中文），對象為國中生與家長：
+1. 【錯因診斷】：歸納這次失分的主因（觀念混淆／關鍵字漏看／粗心）與最弱的 3 個知識點。
+2. 【完整知識架構】：不要只解釋錯的那一題，請把該單元的完整觀念用表格整理清楚。
+3. 【關鍵陷阱對照】：列出「學生常誤以為的說法」vs.「正確觀念」。
+4. 【3 分鐘考前自我檢核】：列出 5 個是非或簡答檢核點，讓學生讀完馬上確認自己是否真的學會。</div>
+      <button class="copy-btn" onclick="copyPrompt('p3', this)">📋 複製報告 Prompt</button>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>🌐 4. 互動複習網站（Website / 單頁 HTML）</h2>
+        <span class="tag">互動網頁・手機自適應</span>
+      </div>
+      <p class="tip">想直接產出可點擊、可遮蔽答案的獨立 HTML 複習網頁時使用：</p>
+      <div class="prompt-box" id="p4">請根據這份錯題內容，為國中生製作一個「單頁式互動複習網站」（完整單一 HTML 檔，含 CSS 與 JS，支援手機與電腦自適應 RWD 排版，使用繁體中文）：
+1. 視覺活潑清爽，依單元分區呈現核心觀念表格與「⚠️ 易錯陷阱框」。
+2. 附帶「自我檢測區」：根據錯題觀念改編 5 題變形選擇題，點擊選項後即時顯示對錯與白話解析（不要一開始就顯示答案）。
+3. 網頁上方加上「🖨️ 列印 / 存成 PDF」按鈕。</div>
+      <button class="copy-btn" onclick="copyPrompt('p4', this)">📋 複製網站 Prompt</button>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>🃏 5. 學習卡（Flashcards / 翻轉記憶卡）</h2>
+        <span class="tag">考前速記・自我檢測</span>
+      </div>
+      <p class="tip">適合 NotebookLM 學習卡功能或對話產生，針對零碎時間快速背誦與檢測：</p>
+      <div class="prompt-box" id="p5">請根據這份錯題內容，為國中生製作 15 張「高頻易錯學習卡（Flashcards）」（繁體中文）。
+每張卡片格式如下：
+- 【正面（問題／提示）】：用一句簡短提問、填空或易混淆情境出題（不超過 30 字）。
+- 【背面（答案＋記憶法）】：先給出精準答案，再用一句「白話解釋或諧音／口訣」幫助 3 秒記住。
+請優先針對學生答錯率最高、最容易搞混的觀念出卡。</div>
+      <button class="copy-btn" onclick="copyPrompt('p5', this)">📋 複製學習卡 Prompt</button>
+    </section>
+  </div>
+
+  <script>
+    function copyPrompt(id, btn) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = '✅ 已複製！';
+        setTimeout(() => { btn.textContent = orig; }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>

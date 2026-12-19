@@ -1,0 +1,31 @@
+{
+  "title": "國一學習追蹤與錯題複習週報",
+  "weeks": [
+    {
+      "date": "2026-12-14",
+      "label": "2026-12-07 ~ 12-14",
+      "summary": "完成 7 份測驗（社會 5、國文 2），地理 L5 進步至 84 分；待完成：國文 L7、歷史 5-1~5-2。",
+      "items": [
+        { "title": "學習週報", "subject": "總覽", "type": "report", "file": "週報/2026-12-14_review.html" },
+        { "title": "社會・重點講義", "subject": "社會", "type": "cheatsheet", "file": "社會/2026-12-14_social.html" },
+        { "title": "國文・閱讀偵探", "subject": "國文", "type": "cheatsheet", "file": "國文/2026-12-14_chinese.html" },
+        { "title": "總錯題 (53)", "subject": "總覽", "type": "wrong", "file": "單週錯題/2026-12-14_wrong.html" },
+        { "title": "社會錯題 (43)", "subject": "社會", "type": "wrong", "file": "社會/2026-12-14_wrong_social.html" },
+        { "title": "國文錯題 (10)", "subject": "國文", "type": "wrong", "file": "國文/2026-12-14_wrong_chinese.html" }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "label": "2026-12-01 ~ 12-06",
+      "summary": "完成 4 份測驗（英文 1、國文 3），國一英文複習卷 28 分（尚有 30 小題待複習），國學常識補考進步至 60 分。",
+      "items": [
+        { "title": "學習週報", "subject": "總覽", "type": "report", "file": "週報/2026-12-06_review.html" },
+        { "title": "英文・重點講義", "subject": "英文", "type": "cheatsheet", "file": "英文/2026-12-06_english.html" },
+        { "title": "國文・重點講義", "subject": "國文", "type": "cheatsheet", "file": "國文/2026-12-06_chinese.html" },
+        { "title": "總錯題 (58)", "subject": "總覽", "type": "wrong", "file": "單週錯題/2026-12-06_wrong.html" },
+        { "title": "英文錯題 (30)", "subject": "英文", "type": "wrong", "file": "英文/2026-12-06_wrong_english.html" },
+        { "title": "國文錯題 (28)", "subject": "國文", "type": "wrong", "file": "國文/2026-12-06_wrong_chinese.html" }
+      ]
+    }
+  ]
+}

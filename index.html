@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國一學習追蹤與複習中心</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand h1 { margin: 0; font-size: 1.2rem; letter-spacing: 0.3px; }
+    .week-switcher {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .week-switcher label { font-size: 0.85rem; opacity: 0.9; }
+    .week-switcher select {
+      background: #fff;
+      color: var(--text);
+      border: none;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 24px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .subj-select {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.88rem;
+      background: #fff;
+      color: var(--text);
+      font-weight: 500;
+    }
+    .main {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      flex: 1;
+      min-height: 0;
+    }
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 14px;
+      overflow-y: auto;
+      max-height: calc(100vh - 112px);
+    }
+    .week-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 4px 8px 10px 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .item-card {
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+    }
+    .item-card:hover { background: #f1f5f9; }
+    .item-card.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      border-color: #bfdbfe;
+    }
+    .viewer {
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+    }
+    .viewer-bar {
+      padding: 8px 18px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+    .open-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.86rem;
+    }
+    .open-link:hover { text-decoration: underline; }
+    iframe {
+      width: 100%;
+      flex: 1;
+      border: none;
+      min-height: calc(100vh - 150px);
+    }
+    @media (max-width: 768px) {
+      header { padding: 12px 14px; }
+      .brand h1 { font-size: 1.05rem; }
+      .toolbar { padding: 8px 14px; }
+      .main { grid-template-columns: 1fr; }
+      .sidebar { max-height: 200px; border-right: none; border-bottom: 1px solid var(--border); padding: 10px; }
+      iframe { min-height: 68vh; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span style="font-size:1.35rem;">📚</span>
+      <h1>國一學習追蹤與複習中心</h1>
+    </div>
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <div class="week-switcher">
+        <label for="weekFilter">目前週次</label>
+        <select id="weekFilter"></select>
+      </div>
+      <button onclick="openHelp()" style="background:rgba(255,255,255,0.18); color:#fff; border:1px solid rgba(255,255,255,0.3); padding:7px 12px; border-radius:10px; cursor:pointer; font-size:0.86rem; font-weight:600;">❓ NotebookLM 指南</button>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="tabs" id="typeTabs">
+      <button class="tab-btn active" data-type="all">全部</button>
+      <button class="tab-btn" data-type="report">📊 週報</button>
+      <button class="tab-btn" data-type="cheatsheet">📖 講義</button>
+      <button class="tab-btn" data-type="wrong">📝 錯題</button>
+    </div>
+    <select id="subjFilter" class="subj-select" aria-label="科目">
+      <option value="all">全部科目</option>
+      <option value="總覽">總覽</option>
+      <option value="國文">國文</option>
+      <option value="社會">社會</option>
+      <option value="英文">英文</option>
+      <option value="數學">數學</option>
+      <option value="自然">自然</option>
+    </select>
+  </div>
+
+  <div class="main">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="viewer">
+      <div class="viewer-bar">
+        <a id="openNewTab" class="open-link" href="#" target="_blank" style="display:none;">在新分頁開啟 ↗</a>
+      </div>
+      <iframe id="previewFrame" src="about:blank"></iframe>
+    </main>
+  </div>
+
+  <script>
+    const FALLBACK_MANIFEST = {
+  "title": "國一學習追蹤與錯題複習週報",
+  "weeks": [
+    {
+      "date": "2026-12-14",
+      "label": "2026-12-07 ~ 12-14",
+      "summary": "完成 7 份測驗（社會 5、國文 2），地理 L5 進步至 84 分；待完成：國文 L7、歷史 5-1~5-2。",
+      "items": [
+        { "title": "學習週報", "subject": "總覽", "type": "report", "file": "週報/2026-12-14_review.html" },
+        { "title": "社會・重點講義", "subject": "社會", "type": "cheatsheet", "file": "社會/2026-12-14_social.html" },
+        { "title": "國文・閱讀偵探", "subject": "國文", "type": "cheatsheet", "file": "國文/2026-12-14_chinese.html" },
+        { "title": "總錯題 (53)", "subject": "總覽", "type": "wrong", "file": "單週錯題/2026-12-14_wrong.html" },
+        { "title": "社會錯題 (43)", "subject": "社會", "type": "wrong", "file": "社會/2026-12-14_wrong_social.html" },
+        { "title": "國文錯題 (10)", "subject": "國文", "type": "wrong", "file": "國文/2026-12-14_wrong_chinese.html" }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "label": "2026-12-01 ~ 12-06",
+      "summary": "完成 4 份測驗（英文 1、國文 3），國一英文複習卷 28 分（尚有 30 小題待複習），國學常識補考進步至 60 分。",
+      "items": [
+        { "title": "學習週報", "subject": "總覽", "type": "report", "file": "週報/2026-12-06_review.html" },
+        { "title": "英文・重點講義", "subject": "英文", "type": "cheatsheet", "file": "英文/2026-12-06_english.html" },
+        { "title": "國文・重點講義", "subject": "國文", "type": "cheatsheet", "file": "國文/2026-12-06_chinese.html" },
+        { "title": "總錯題 (58)", "subject": "總覽", "type": "wrong", "file": "單週錯題/2026-12-06_wrong.html" },
+        { "title": "英文錯題 (30)", "subject": "英文", "type": "wrong", "file": "英文/2026-12-06_wrong_english.html" },
+        { "title": "國文錯題 (28)", "subject": "國文", "type": "wrong", "file": "國文/2026-12-06_wrong_chinese.html" }
+      ]
+    }
+  ]
+};
+
+    let manifestData = { weeks: [] };
+    let selectedWeek = '';
+    let selectedSubj = 'all';
+    let selectedType = 'all';
+    let activeFile = '';
+
+    async function init() {
+      try {
+        const res = await fetch('manifest.json');
+        if (!res.ok) throw new Error('HTTP error');
+        manifestData = await res.json();
+      } catch (e) {
+        manifestData = FALLBACK_MANIFEST;
+      }
+      const weekSelect = document.getElementById('weekFilter');
+      manifestData.weeks.forEach((w, idx) => {
+        const opt = document.createElement('option');
+        opt.value = w.date;
+        opt.textContent = `${w.date} (${w.label})`;
+        weekSelect.appendChild(opt);
+        if (idx === 0) selectedWeek = w.date;
+      });
+      weekSelect.value = selectedWeek;
+      weekSelect.addEventListener('change', e => {
+        selectedWeek = e.target.value;
+        render(true);
+      });
+      document.querySelectorAll('#typeTabs .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#typeTabs .tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedType = btn.dataset.type;
+          render(true);
+        });
+      });
+      document.getElementById('subjFilter').addEventListener('change', e => {
+        selectedSubj = e.target.value;
+        render(true);
+      });
+      render(true);
+    }
+
+    function render(autoSelectFirst = false) {
+      const sidebar = document.getElementById('sidebar');
+      sidebar.innerHTML = '';
+      let firstItem = null;
+      const typeIcons = { report: '📊', cheatsheet: '📖', wrong: '📝' };
+
+      const w = manifestData.weeks.find(x => x.date === selectedWeek);
+      if (!w) return;
+
+      const badge = document.createElement('div');
+      badge.className = 'week-badge';
+      badge.textContent = `📅 週次：${w.label}`;
+      sidebar.appendChild(badge);
+
+      const items = w.items.filter(it =>
+        (selectedSubj === 'all' || it.subject === selectedSubj) &&
+        (selectedType === 'all' || it.type === selectedType)
+      );
+
+      if (items.length === 0) {
+        const empty = document.createElement('div');
+        empty.style.cssText = 'padding:16px; color:#64748b; font-size:0.9rem;';
+        empty.textContent = '此篩選條件下沒有項目';
+        sidebar.appendChild(empty);
+        return;
+      }
+
+      items.forEach(it => {
+        if (!firstItem) firstItem = it;
+        const card = document.createElement('div');
+        card.className = 'item-card' + (it.file === activeFile ? ' active' : '');
+        card.innerHTML = `<span>${typeIcons[it.type] || '📄'}</span><span>${it.title}</span>`;
+        card.addEventListener('click', () => selectItem(it, card));
+        sidebar.appendChild(card);
+      });
+
+      if (autoSelectFirst && firstItem) {
+        selectItem(firstItem, sidebar.querySelector('.item-card'));
+      }
+    }
+
+    function selectItem(it, cardEl) {
+      activeFile = it.file;
+      document.querySelectorAll('.item-card').forEach(c => c.classList.remove('active'));
+      if (cardEl) cardEl.classList.add('active');
+      const link = document.getElementById('openNewTab');
+      link.href = it.file;
+      link.style.display = 'inline';
+      document.getElementById('previewFrame').src = it.file;
+    }
+
+    function openHelp() {
+      activeFile = 'help.html';
+      document.querySelectorAll('.item-card').forEach(c => c.classList.remove('active'));
+      const link = document.getElementById('openNewTab');
+      link.href = 'help.html';
+      link.style.display = 'inline';
+      document.getElementById('previewFrame').src = 'help.html';
+    }
+
+    init();
+  </script>
+</body>
+</html>
