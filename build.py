@@ -28,6 +28,8 @@ h3.group-title { font-size:1rem; color:#334155; margin:16px 0 8px 0; padding-lef
 .q-num { display:inline-block; background:#eff6ff; color:#1d4ed8; font-weight:700; font-size:0.85rem; padding:2px 10px; border-radius:999px; margin-right:6px; }
 .q-stem { font-weight:600; font-size:0.98rem; color:#0f172a; }
 .q-opts { margin:8px 0 10px 0; padding:10px 14px; background:#f8fafc; border-radius:8px; font-size:0.93rem; }
+.q-imgs { display:flex; flex-wrap:wrap; gap:10px; margin:10px 0; }
+.q-img { max-width:100%; height:auto; max-height:360px; border:1px solid var(--border); border-radius:8px; background:#fff; padding:4px; }
 .q-opt-line { margin:3px 0; }
 .ans-box { margin-top:10px; padding:12px 14px; background:#fafafa; border:1px solid #e2e8f0; border-radius:8px; font-size:0.92rem; }
 .ans-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:6px; }
@@ -96,6 +98,14 @@ def render_wrong_html(md_path: pathlib.Path):
         exp = q_cur["exp"]
 
         opts_html = ""
+        if q_cur.get("imgs"):
+            img_tags = []
+            for img_u in q_cur["imgs"]:
+                if img_u.startswith("http"):
+                    img_tags.append(f'<a href="{html.escape(img_u)}" target="_blank" rel="noopener"><img class="q-img" src="{html.escape(img_u)}" alt="附圖" loading="lazy"></a>')
+                else:
+                    img_tags.append(f'<span class="q-opt-line">{fmt(img_u)}</span>')
+            opts_html += '<div class="q-imgs">' + "".join(img_tags) + "</div>"
         if opts:
             # Split inline options like (Ａ)... (Ｂ)... if on one line
             opt_items = []
@@ -105,7 +115,7 @@ def render_wrong_html(md_path: pathlib.Path):
                     p = p.strip()
                     if p:
                         opt_items.append(p)
-            opts_html = '<div class="q-opts">' + "".join(f'<div class="q-opt-line">{fmt(x)}</div>' for x in opt_items) + "</div>"
+            opts_html += '<div class="q-opts">' + "".join(f'<div class="q-opt-line">{fmt(x)}</div>' for x in opt_items) + "</div>"
 
         ans_html = '<div class="ans-box"><div class="ans-row">'
         if student:
@@ -153,6 +163,7 @@ def render_wrong_html(md_path: pathlib.Path):
             q_cur = {
                 "num": m_q.group(1).strip(),
                 "stem": m_q.group(2).strip(),
+                "imgs": [],
                 "opts": [],
                 "student": "",
                 "correct": "",
@@ -171,7 +182,13 @@ def render_wrong_html(md_path: pathlib.Path):
             continue
 
         if q_cur:
-            if s.startswith("- 選項：") or s.startswith("選項："):
+            if s.startswith("- 附圖：") or s.startswith("附圖："):
+                raw_imgs = re.sub(r"^-?\s*附圖[：:]\s*", "", s)
+                for part in raw_imgs.split(" / "):
+                    u = part.strip().strip("`").strip()
+                    if u:
+                        q_cur["imgs"].append(u)
+            elif s.startswith("- 選項：") or s.startswith("選項："):
                 q_cur["opts"].append(re.sub(r"^-?\s*選項[：:]\s*", "", s))
             elif s.startswith("- **學生作答**") or s.startswith("**學生作答**"):
                 parts = s.split("｜")
