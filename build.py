@@ -224,14 +224,14 @@ def build():
 
     if INDEX_PATH.exists():
         index_html = INDEX_PATH.read_text(encoding="utf-8")
-        pattern = r"const FALLBACK_MANIFEST = \{[\s\S]*?\};\s*\n\s*let manifestData"
-        replacement = f"const FALLBACK_MANIFEST = {manifest_json};\n\n    let manifestData"
+        pattern = r"const FALLBACK_MANIFEST = \{[\s\S]*?\};\s*(?=\r?\n\s*let manifestData)"
+        replacement = f"const FALLBACK_MANIFEST = {manifest_json};"
         new_html, count = re.subn(pattern, replacement, index_html, count=1)
         if count == 1:
             INDEX_PATH.write_text(new_html, encoding="utf-8")
             print(f"Rendered {len(rendered)} wrong HTML(s) and synced manifest.json into index.html ({len(weeks)} week(s)).")
         else:
-            print("Warning: Could not find FALLBACK_MANIFEST block in index.html.")
+            print(f"Rendered {len(rendered)} wrong HTML(s), WARNING: Could not find FALLBACK_MANIFEST block in index.html.")
 
 
 if __name__ == "__main__":

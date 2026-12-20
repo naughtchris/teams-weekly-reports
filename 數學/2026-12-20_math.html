@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國一數學科・系統化單元講義（週次：2026-12-15 ~ 2026-12-20）</title>
+  <style>
+    :root { --bg:#f5f3ff; --card:#ffffff; --text:#1e293b; --accent:#6d28d9; --trap:#dc2626; --trap-light:#fee2e2; --ok:#059669; --ok-light:#d1fae5; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:24px 16px; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    .container { max-width:920px; margin:0 auto; }
+    header { background:linear-gradient(135deg,#6d28d9,#8b5cf6); color:#fff; padding:22px 26px; border-radius:16px; margin-bottom:22px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; }
+    header h1 { margin:0 0 4px 0; font-size:1.45rem; }
+    header .sub { font-size:0.95rem; opacity:0.95; }
+    .print-btn { padding:10px 18px; background:#fff; color:#6d28d9; border:none; border-radius:10px; font-weight:700; cursor:pointer; }
+    .card { background:var(--card); border-radius:16px; padding:22px 26px; margin-bottom:20px; border:1px solid #ddd6fe; box-shadow:0 3px 10px rgba(0,0,0,0.03); }
+    h2 { margin:0 0 14px 0; font-size:1.22rem; color:var(--accent); border-left:4px solid #8b5cf6; padding-left:10px; }
+    table { width:100%; border-collapse:collapse; margin:10px 0; font-size:0.94rem; }
+    th, td { border:1px solid #e2e8f0; padding:9px 12px; text-align:left; }
+    th { background:#f8fafc; font-weight:700; }
+    .trap-box { background:var(--trap-light); border-left:5px solid var(--trap); padding:12px 16px; border-radius:0 8px 8px 0; margin:12px 0; font-size:0.94rem; }
+    .check-box { background:var(--ok-light); border-left:5px solid var(--ok); padding:12px 16px; border-radius:0 8px 8px 0; }
+    ul { margin:6px 0; padding-left:20px; }
+    li { margin-bottom:6px; }
+    code { background:#f1f5f9; padding:2px 6px; border-radius:4px; font-weight:600; }
+    @media print { body{background:#fff;padding:0} .print-btn{display:none} .card{box-shadow:none;break-inside:avoid} }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>📐 國一數學科（Ch3 一元一次方程式）・系統化單元講義</h1>
+        <div class="sub">週次：2026-12-15 ~ 2026-12-20 ｜ 列式轉換與數量應用問題全攻略</div>
+      </div>
+      <button class="print-btn" onclick="window.print()">🖨️ 列印 / 存成 PDF</button>
+    </header>
+
+    <section class="card">
+      <h2>🗺️ 1. 單元知識地圖</h2>
+      <p>第三章「一元一次方程式」是整個國中代數的地基，核心步驟固定只有 3 步：<strong>① 設未知數 <code>x</code> → ② 依語意正確列式（注意括號！）→ ③ 移項求解並驗算</strong>。</p>
+    </section>
+
+    <section class="card">
+      <h2>📚 2. 系統化核心觀念</h2>
+      <table>
+        <thead>
+          <tr><th>中文語句</th><th>正確代數式</th><th>說明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>x 的 9 倍</td><td><code>9x</code></td><td>先算乘法</td></tr>
+          <tr><td><strong>比 x 的 9 倍小 4 的數是 32</strong></td><td><code>9x - 4 = 32</code></td><td>先乘 9，再減 4（<strong>不加括號</strong>）</td></tr>
+          <tr><td><strong>(x 減 4) 的 9 倍是 32</strong></td><td><code>9(x - 4) = 32</code></td><td>「減 4」要先算，才要加括號</td></tr>
+        </tbody>
+      </table>
+      <h3>鈔票／雞兔數量問題固定 4 步公式</h3>
+      <ul>
+        <li><strong>步驟 1（假設）</strong>：題目問誰就設誰！設 100 元鈔票有 <code>x</code> 張。</li>
+        <li><strong>步驟 2（補齊其他數量）</strong>：共 20 張，已知 1000 元有 4 張 → 500 元有 <code>20 - 4 - x = 16 - x</code> 張。</li>
+        <li><strong>步驟 3（依總金額列式）</strong>：<code>4000 + 500(16 - x) + 100x = 9200</code> → <code>12000 - 400x = 9200</code> → <code>400x = 2800</code> → <code>x = 7</code>。</li>
+        <li><strong>步驟 4（必做驗算）</strong>：4 張千鈔(4000)＋9 張五百(4500)＋7 張一百(700)＝<strong>9200 元</strong> ✓</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>⚠️ 3. 本週錯題地雷區</h2>
+      <div class="trap-box">
+        <ul>
+          <li><strong>括號陷阱</strong>：「比 x 的 9 倍小 4」千萬不要寫成 <code>9(x - 4)</code>！記住口訣：<strong>由左到右照語意翻，出現「某數加減後再幾倍」才加括號</strong>。</li>
+          <li><strong>求得結果忘了驗算</strong>：算出張數後花 5 秒鐘乘回面額加總，如果不等於 9200 元，就能立刻抓出計算錯誤。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>✅ 4. 考前 3 分鐘自我檢核</h2>
+      <div class="check-box">
+        <ul>
+          <li>□ 我能一眼分辨 <code>9x - 4 = 32</code> 與 <code>9(x - 4) = 32</code> 中文敘述的不同嗎？</li>
+          <li>□ 遇到總數 20 張、三種鈔票時，我會先把已知的 4 張扣掉再設 <code>16 - x</code> 嗎？</li>
+          <li>□ 應用題算完後，我有養成「把答案代回原題驗算總金額」的習慣嗎？</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
