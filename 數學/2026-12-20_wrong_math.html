@@ -1,51 +1,94 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>國一學生 數學科錯題彙整（週次：2026-12-15 ~ 2026-12-20）</title><style>
-:root { --bg:#f1f5f9; --card:#ffffff; --text:#1e293b; --muted:#64748b; --border:#e2e8f0; --primary:#2563eb; --wrong-bg:#fee2e2; --wrong-tx:#991b1b; --right-bg:#dcfce7; --right-tx:#166534; }
+:root { --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#64748b; --border:rgba(15,23,42,0.08); --primary:#3b5bdb; --wrong-bg:#fef2f2; --wrong-tx:#b91c1c; --right-bg:#f0fdf4; --right-tx:#15803d; }
 * { box-sizing:border-box; }
-body { font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; margin:0; padding:0 16px 32px 16px; }
-.toolbar { position:sticky; top:0; z-index:20; background:rgba(255,255,255,0.95); backdrop-filter:blur(6px); border-bottom:1px solid var(--border); padding:12px 16px; margin:0 -16px 20px -16px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; }
-.toolbar-title { font-weight:700; font-size:1.05rem; color:#0f172a; }
+body { font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; margin:0; padding:0 20px 36px 20px; -webkit-font-smoothing:antialiased; }
+.toolbar { position:sticky; top:0; z-index:20; background:rgba(255,255,255,0.9); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); padding:12px 20px; margin:0 -20px 22px -20px; }
+.toolbar-top { max-width:880px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; }
+.toolbar-title { font-weight:700; font-size:1.02rem; color:#0f172a; }
 .toolbar-btns { display:flex; flex-wrap:wrap; gap:8px; }
-.btn { padding:7px 14px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; cursor:pointer; font-size:0.88rem; font-weight:600; color:#334155; }
-.btn:hover { background:#f8fafc; border-color:var(--primary); color:var(--primary); }
+.progress-wrap { max-width:880px; margin:10px auto 0 auto; display:flex; align-items:center; gap:10px; font-size:0.8rem; color:var(--muted); font-weight:600; }
+.progress-track { flex:1; height:6px; background:#e2e8f0; border-radius:999px; overflow:hidden; }
+.progress-fill { height:100%; width:0%; background:linear-gradient(90deg,#3b5bdb,#10b981); border-radius:999px; transition:width 0.25s ease; }
+.btn { padding:6px 13px; border-radius:8px; border:1px solid rgba(15,23,42,0.14); background:#fff; cursor:pointer; font-size:0.84rem; font-weight:600; color:#334155; font-family:inherit; transition:all 0.15s; }
+.btn:hover { background:#eef2ff; border-color:var(--primary); color:var(--primary); }
 .btn-primary { background:var(--primary); color:#fff; border-color:var(--primary); }
-.btn-primary:hover { background:#1d4ed8; color:#fff; }
-.container { max-width:900px; margin:0 auto; }
-h2.exam-title { font-size:1.15rem; color:#1e40af; background:#dbeafe; padding:10px 16px; border-radius:10px; margin:24px 0 12px 0; }
-h3.group-title { font-size:1rem; color:#334155; margin:16px 0 8px 0; padding-left:10px; border-left:4px solid #64748b; }
-.passage-box { background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:14px 16px; margin-bottom:14px; font-size:0.94rem; color:#334155; }
-.q-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; margin-bottom:14px; box-shadow:0 2px 5px rgba(0,0,0,0.03); }
-.q-header { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:8px; }
-.q-num { display:inline-block; background:#eff6ff; color:#1d4ed8; font-weight:700; font-size:0.85rem; padding:2px 10px; border-radius:999px; margin-right:6px; }
-.q-stem { font-weight:600; font-size:0.98rem; color:#0f172a; }
-.q-opts { margin:8px 0 10px 0; padding:10px 14px; background:#f8fafc; border-radius:8px; font-size:0.93rem; }
-.q-opt-line { margin:3px 0; }
-.ans-box { margin-top:10px; padding:12px 14px; background:#fafafa; border:1px solid #e2e8f0; border-radius:8px; font-size:0.92rem; }
+.btn-primary:hover { background:#364fc7; color:#fff; }
+.container { max-width:880px; margin:0 auto; }
+h2.exam-title { font-size:1.08rem; color:#1e293b; background:#eef2ff; border-left:4px solid var(--primary); padding:10px 16px; border-radius:0 10px 10px 0; margin:28px 0 14px 0; }
+h3.group-title { font-size:0.96rem; color:#334155; margin:18px 0 8px 0; padding-left:10px; border-left:3px solid #94a3b8; }
+.passage-box { background:#fff; border:1px solid var(--border); border-left:4px solid #cbd5e1; border-radius:10px; padding:16px 18px; margin-bottom:14px; font-size:0.94rem; color:#334155; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
+.q-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px 22px; margin-bottom:14px; box-shadow:0 2px 8px rgba(15,23,42,0.03); transition:border-color 0.2s, opacity 0.2s; }
+.q-card.mastered { border-color:#86efac; background:#fcfffd; }
+.q-header { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:10px; }
+.q-num { display:inline-block; background:#eef2ff; color:var(--primary); font-weight:700; font-size:0.82rem; padding:2px 10px; border-radius:999px; margin-right:8px; }
+.q-stem { font-weight:600; font-size:0.97rem; color:#0f172a; }
+.q-imgs { display:flex; flex-wrap:wrap; gap:10px; margin:10px 0; }
+.q-img { max-width:100%; height:auto; max-height:360px; border:1px solid var(--border); border-radius:10px; background:#fff; padding:4px; }
+.q-opts { margin:10px 0; padding:12px 16px; background:#f8fafc; border:1px solid var(--border); border-radius:10px; font-size:0.93rem; }
+.q-opt-line { margin:4px 0; }
+.ans-box { margin-top:12px; padding:14px 16px; background:#fafafa; border:1px solid var(--border); border-radius:10px; font-size:0.92rem; }
 .ans-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:6px; }
-.badge-wrong { background:var(--wrong-bg); color:var(--wrong-tx); padding:2px 8px; border-radius:6px; font-weight:700; font-size:0.86rem; }
-.badge-right { background:var(--right-bg); color:var(--right-tx); padding:2px 8px; border-radius:6px; font-weight:700; font-size:0.86rem; }
-.ans-exp { color:#475569; margin-top:4px; }
-.toggle-one { margin-top:8px; padding:5px 12px; font-size:0.84rem; border-radius:6px; border:1px solid #cbd5e1; background:#fff; cursor:pointer; color:#334155; font-weight:600; }
-.toggle-one:hover { background:#eff6ff; border-color:var(--primary); color:var(--primary); }
+.badge-wrong { background:var(--wrong-bg); color:var(--wrong-tx); padding:3px 10px; border-radius:6px; font-weight:700; font-size:0.84rem; }
+.badge-right { background:var(--right-bg); color:var(--right-tx); padding:3px 10px; border-radius:6px; font-weight:700; font-size:0.84rem; }
+.ans-exp { color:#475569; margin-top:6px; }
+.card-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.toggle-one, .master-btn { padding:5px 12px; font-size:0.82rem; border-radius:7px; border:1px solid rgba(15,23,42,0.14); background:#fff; cursor:pointer; color:#475569; font-weight:600; font-family:inherit; transition:all 0.15s; }
+.toggle-one:hover { background:#eef2ff; border-color:var(--primary); color:var(--primary); }
+.master-btn.done { background:#dcfce7; border-color:#22c55e; color:#15803d; }
 .is-hidden .ans-box { display:none; }
 @media print {
-  .toolbar, .toggle-one { display:none !important; }
+  .toolbar, .card-actions { display:none !important; }
   body { background:#fff; padding:0; }
   .q-card { box-shadow:none; break-inside:avoid; }
 }
-</style></head><body><div class="toolbar"><div class="toolbar-title">國一學生 數學科錯題彙整（週次：2026-12-15 ~ 2026-12-20）</div><div class="toolbar-btns"><button class="btn btn-primary" onclick="toggleAll(false)">🙈 全部遮蔽答案</button><button class="btn" onclick="toggleAll(true)">👁️ 全部顯示答案</button><button class="btn" onclick="window.print()">🖨️ 列印</button></div></div><div class="container"><div class="passage-box">本週數學自我評量共 <strong>2 題錯題</strong>，保留完整題幹、全部選項、學生作答、正確答案與解析。</div>
+</style></head><body><div class="toolbar"><div class="toolbar-top"><div class="toolbar-title">國一學生 數學科錯題彙整（週次：2026-12-15 ~ 2026-12-20）</div><div class="toolbar-btns"><button class="btn btn-primary" onclick="toggleAll(false)">🙈 全部遮蔽</button><button class="btn" onclick="toggleAll(true)">👁️ 全部顯示</button><button class="btn" onclick="window.print()">🖨️ 列印</button></div></div><div class="progress-wrap"><span id="progText">已掌握 0 題</span><div class="progress-track"><div class="progress-fill" id="progFill"></div></div></div></div><div class="container"><div class="passage-box">本週數學自我評量共 <strong>2 題錯題</strong>，保留完整題幹、全部選項、學生作答、正確答案與解析。</div>
 <h2 class="exam-title">1. 國中數學-第一冊 3-1～3-3（自我評量，115/12/20，60 分，錯 2 題）</h2>
-<div class="q-card"><div class="q-header"><div class="q-stem"><span class="q-num">第 3 題</span>過年期間，長輩們發了壓歲錢，辰辰共拿到 20 張鈔票，鈔票面額有一千元、五百元及一百元，已知一千元鈔票有四張，共有 9200 元，請問有多少張一百元的鈔票？</div></div><div class="q-opts"><div class="q-opt-line">(Ａ) 7</div><div class="q-opt-line">(Ｂ) 8</div><div class="q-opt-line">(Ｃ) 9</div><div class="q-opt-line">(Ｄ) 10。</div></div><div class="ans-box"><div class="ans-row"><span class="badge-wrong">❌ 當初作答：(Ｃ) 9</span><span class="badge-right">✅ 正確答案：(Ａ) 7</span></div><div class="ans-exp">💡 <strong>解析：</strong>設一百元鈔票有 x 張，已知一千元 4 張（4000 元），則五百元有 (20－4－x)＝(16－x) 張。依總金額列式：4000＋500(16－x)＋100x＝9200 → 12000－400x＝9200 → 400x＝2800 → x＝7（張）。</div></div><button class="toggle-one" onclick="toggleOne(this)">🙈 隱藏此題解答</button></div>
-<div class="q-card"><div class="q-header"><div class="q-stem"><span class="q-num">第 5 題</span>下列各式中，哪一個與「比 x 的 9 倍小 4 的數是 32」的意義相同？</div></div><div class="q-opts"><div class="q-opt-line">(Ａ) 9x＋4＝32</div><div class="q-opt-line">(Ｂ) 9x－4＝32</div><div class="q-opt-line">(Ｃ) 9（x－4）＝32</div><div class="q-opt-line">(Ｄ) 9（x＋4）＝32。</div></div><div class="ans-box"><div class="ans-row"><span class="badge-wrong">❌ 當初作答：(Ｃ) 9（x－4）＝32</span><span class="badge-right">✅ 正確答案：(Ｂ) 9x－4＝32</span></div><div class="ans-exp">💡 <strong>解析：</strong>「x 的 9 倍」為 9x，「比 9x 小 4」為 9x－4，等於 32 即 9x－4＝32。(Ｃ) 有括號，代表「x 減 4 之後再乘以 9」，與題意不同。</div></div><button class="toggle-one" onclick="toggleOne(this)">🙈 隱藏此題解答</button></div></div><script>
+<div class="q-card"><div class="q-header"><div class="q-stem"><span class="q-num">第 3 題</span>過年期間，長輩們發了壓歲錢，辰辰共拿到 20 張鈔票，鈔票面額有一千元、五百元及一百元，已知一千元鈔票有四張，共有 9200 元，請問有多少張一百元的鈔票？</div></div><div class="q-opts"><div class="q-opt-line">(Ａ) 7</div><div class="q-opt-line">(Ｂ) 8</div><div class="q-opt-line">(Ｃ) 9</div><div class="q-opt-line">(Ｄ) 10。</div></div><div class="ans-box"><div class="ans-row"><span class="badge-wrong">❌ 當初作答：(Ｃ) 9</span><span class="badge-right">✅ 正確答案：(Ａ) 7</span></div><div class="ans-exp">💡 <strong>解析：</strong>設一百元鈔票有 x 張，已知一千元 4 張（4000 元），則五百元有 (20－4－x)＝(16－x) 張。依總金額列式：4000＋500(16－x)＋100x＝9200 → 12000－400x＝9200 → 400x＝2800 → x＝7（張）。</div></div><div class="card-actions"><button class="toggle-one" onclick="toggleOne(this)">🙈 隱藏解答</button><button class="master-btn" onclick="toggleMaster(this, 0)">○ 標記已掌握</button></div></div>
+<div class="q-card"><div class="q-header"><div class="q-stem"><span class="q-num">第 5 題</span>下列各式中，哪一個與「比 x 的 9 倍小 4 的數是 32」的意義相同？</div></div><div class="q-opts"><div class="q-opt-line">(Ａ) 9x＋4＝32</div><div class="q-opt-line">(Ｂ) 9x－4＝32</div><div class="q-opt-line">(Ｃ) 9（x－4）＝32</div><div class="q-opt-line">(Ｄ) 9（x＋4）＝32。</div></div><div class="ans-box"><div class="ans-row"><span class="badge-wrong">❌ 當初作答：(Ｃ) 9（x－4）＝32</span><span class="badge-right">✅ 正確答案：(Ｂ) 9x－4＝32</span></div><div class="ans-exp">💡 <strong>解析：</strong>「x 的 9 倍」為 9x，「比 9x 小 4」為 9x－4，等於 32 即 9x－4＝32。(Ｃ) 有括號，代表「x 減 4 之後再乘以 9」，與題意不同。</div></div><div class="card-actions"><button class="toggle-one" onclick="toggleOne(this)">🙈 隱藏解答</button><button class="master-btn" onclick="toggleMaster(this, 1)">○ 標記已掌握</button></div></div></div><script>
+const STORE_KEY = 'mastered_' + location.pathname;
+function loadMastered() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch { return {}; }
+}
+function updateProgress() {
+  const cards = document.querySelectorAll('.q-card');
+  const done = document.querySelectorAll('.q-card.mastered').length;
+  const pct = cards.length ? Math.round((done / cards.length) * 100) : 0;
+  const fill = document.getElementById('progFill');
+  const txt = document.getElementById('progText');
+  if (fill) fill.style.width = pct + '%';
+  if (txt) txt.textContent = `已掌握 ${done} / ${cards.length} 題 (${pct}%)`;
+}
 function toggleAll(show) {
   document.querySelectorAll('.q-card').forEach(card => {
     card.classList.toggle('is-hidden', !show);
     const btn = card.querySelector('.toggle-one');
-    if (btn) btn.textContent = show ? '🙈 隱藏此題解答' : '👁️ 顯示此題解答';
+    if (btn) btn.textContent = show ? '🙈 隱藏解答' : '👁️ 顯示解答';
   });
 }
 function toggleOne(btn) {
   const card = btn.closest('.q-card');
   const hidden = card.classList.toggle('is-hidden');
-  btn.textContent = hidden ? '👁️ 顯示此題解答' : '🙈 隱藏此題解答';
+  btn.textContent = hidden ? '👁️ 顯示解答' : '🙈 隱藏解答';
 }
+function toggleMaster(btn, idx) {
+  const card = btn.closest('.q-card');
+  const isDone = card.classList.toggle('mastered');
+  btn.classList.toggle('done', isDone);
+  btn.textContent = isDone ? '✓ 已掌握' : '○ 標記已掌握';
+  const data = loadMastered();
+  if (isDone) data[idx] = true; else delete data[idx];
+  localStorage.setItem(STORE_KEY, JSON.stringify(data));
+  updateProgress();
+}
+window.addEventListener('DOMContentLoaded', () => {
+  const data = loadMastered();
+  document.querySelectorAll('.q-card').forEach((card, idx) => {
+    if (data[idx]) {
+      card.classList.add('mastered');
+      const btn = card.querySelector('.master-btn');
+      if (btn) { btn.classList.add('done'); btn.textContent = '✓ 已掌握'; }
+    }
+  });
+  updateProgress();
+});
 </script></body></html>

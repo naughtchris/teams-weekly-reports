@@ -4,212 +4,320 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>國一學習追蹤與複習中心</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
+      --bg: #f5f6f8;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
       --text: #0f172a;
-      --muted: #64748b;
-      --primary: #2563eb;
-      --primary-soft: #eff6ff;
-      --border: #e2e8f0;
+      --text-secondary: #475569;
+      --muted: #94a3b8;
+      --accent: #3b5bdb;
+      --accent-soft: #eef2ff;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.05);
+      --radius: 12px;
+    }
+    body.warm-mode {
+      --bg: #f4efe6;
+      --surface: #fcfaf5;
+      --surface-subtle: #f5f0e5;
+      --border: rgba(92, 74, 52, 0.12);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       display: flex;
       flex-direction: column;
       min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.25s ease;
     }
     header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
-      color: #fff;
-      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
     }
+    body.warm-mode header { background: rgba(252, 250, 245, 0.9); }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .brand h1 { margin: 0; font-size: 1.2rem; letter-spacing: 0.3px; }
-    .week-switcher {
-      display: flex;
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.12);
-      padding: 6px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-    .week-switcher label { font-size: 0.85rem; opacity: 0.9; }
-    .week-switcher select {
-      background: #fff;
-      color: var(--text);
-      border: none;
-      border-radius: 6px;
-      padding: 5px 10px;
-      font-size: 0.88rem;
-      font-weight: 600;
+      justify-content: center;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
       cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.15s ease;
     }
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 24px;
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-    }
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tab-btn {
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fff;
-      cursor: pointer;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--muted);
-      transition: all 0.15s;
-    }
-    .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
-    .tab-btn.active {
-      background: var(--primary);
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #3b5bdb, #5c7cfa);
       color: #fff;
-      border-color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 8px rgba(59, 91, 219, 0.25);
     }
-    .subj-select {
-      padding: 6px 12px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      font-size: 0.88rem;
-      background: #fff;
+    .brand h1 { margin: 0; font-size: 1.08rem; font-weight: 700; letter-spacing: 0.02em; color: var(--text); }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .week-select {
+      background: var(--surface);
       color: var(--text);
-      font-weight: 500;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 6px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
     }
-    .main {
+    .week-select:focus { border-color: var(--accent); }
+    .pill-btn {
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .pill-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+    .workspace {
       display: grid;
-      grid-template-columns: 280px 1fr;
+      grid-template-columns: 288px 1fr;
       flex: 1;
       min-height: 0;
+      max-width: 1480px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 20px;
+      gap: 18px;
+      transition: grid-template-columns 0.2s ease;
     }
+    .workspace.collapsed { grid-template-columns: 0px 1fr; gap: 0; }
+    .workspace.collapsed .sidebar { opacity: 0; pointer-events: none; padding: 0; border: none; overflow: hidden; }
+
     .sidebar {
-      background: var(--card);
-      border-right: 1px solid var(--border);
-      padding: 14px;
-      overflow-y: auto;
-      max-height: calc(100vh - 112px);
-    }
-    .week-badge {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--muted);
-      padding: 4px 8px 10px 8px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 10px;
-    }
-    .item-card {
-      padding: 10px 12px;
-      border-radius: 10px;
-      margin-bottom: 6px;
-      cursor: pointer;
-      transition: all 0.15s;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.92rem;
-      font-weight: 500;
-      border: 1px solid transparent;
-    }
-    .item-card:hover { background: #f1f5f9; }
-    .item-card.active {
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 700;
-      border-color: #bfdbfe;
-    }
-    .viewer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      background: #fff;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+      transition: opacity 0.15s ease;
+    }
+    .week-meta {
+      padding: 10px 12px;
+      background: var(--surface-subtle);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .week-meta-date { font-size: 0.78rem; font-weight: 700; color: var(--accent); letter-spacing: 0.03em; margin-bottom: 4px; }
+    .week-meta-sum { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; }
+
+    .seg-control {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: var(--surface-subtle);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .seg-btn {
+      padding: 5px 4px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+    .subj-select {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 500;
+      font-family: inherit;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+
+    .nav-list { display: flex; flex-direction: column; gap: 4px; }
+    .item-card {
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+    }
+    .item-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .subj-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: #94a3b8; }
+    .dot-總覽 { background: #64748b; }
+    .dot-國文 { background: #e11d48; }
+    .dot-英文 { background: #d97706; }
+    .dot-數學 { background: #6366f1; }
+    .dot-社會 { background: #0284c7; }
+    .dot-自然 { background: #059669; }
+    .item-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .item-kind { font-size: 0.72rem; color: var(--muted); font-weight: 600; flex-shrink: 0; }
+    .item-card:hover { background: var(--surface-subtle); color: var(--text); }
+    .item-card.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      border-color: rgba(59, 91, 219, 0.2);
+    }
+    .item-card.active .item-kind { color: var(--accent); }
+
+    .viewer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: calc(100vh - 96px);
     }
     .viewer-bar {
-      padding: 8px 18px;
-      background: #f8fafc;
+      padding: 10px 18px;
+      background: var(--surface-subtle);
       border-bottom: 1px solid var(--border);
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
       align-items: center;
+      font-size: 0.84rem;
     }
+    .crumb { color: var(--text-secondary); font-weight: 600; }
     .open-link {
-      color: var(--primary);
+      color: var(--accent);
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.86rem;
+      padding: 4px 10px;
+      border-radius: 7px;
+      transition: background 0.15s;
     }
-    .open-link:hover { text-decoration: underline; }
+    .open-link:hover { background: var(--accent-soft); }
     iframe {
       width: 100%;
       flex: 1;
       border: none;
-      min-height: calc(100vh - 150px);
+      background: transparent;
     }
-    @media (max-width: 768px) {
-      header { padding: 12px 14px; }
-      .brand h1 { font-size: 1.05rem; }
-      .toolbar { padding: 8px 14px; }
-      .main { grid-template-columns: 1fr; }
-      .sidebar { max-height: 200px; border-right: none; border-bottom: 1px solid var(--border); padding: 10px; }
-      iframe { min-height: 68vh; }
+
+    @media (max-width: 820px) {
+      header { padding: 10px 14px; }
+      .workspace { grid-template-columns: 1fr; padding: 12px; gap: 12px; }
+      .workspace.collapsed { grid-template-columns: 1fr; }
+      .sidebar { max-height: 280px; }
+      .viewer { min-height: 72vh; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">
-      <span style="font-size:1.35rem;">📚</span>
+      <button class="icon-btn" id="toggleSidebarBtn" title="專注閱讀模式（收合／展開側邊欄）" onclick="toggleSidebar()">☰</button>
+      <div class="brand-mark">學</div>
       <h1>國一學習追蹤與複習中心</h1>
     </div>
-    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-      <div class="week-switcher">
-        <label for="weekFilter">目前週次</label>
-        <select id="weekFilter"></select>
-      </div>
-      <button onclick="openHelp()" style="background:rgba(255,255,255,0.18); color:#fff; border:1px solid rgba(255,255,255,0.3); padding:7px 12px; border-radius:10px; cursor:pointer; font-size:0.86rem; font-weight:600;">❓ NotebookLM 指南</button>
-      <button onclick="refreshContent(this)" style="background:rgba(255,255,255,0.18); color:#fff; border:1px solid rgba(255,255,255,0.3); padding:7px 12px; border-radius:10px; cursor:pointer; font-size:0.86rem; font-weight:600;">🔄 更新內容</button>
+    <div class="header-actions">
+      <select id="weekFilter" class="week-select" aria-label="切換週次"></select>
+      <button class="pill-btn" id="warmBtn" onclick="toggleWarm()" title="切換護眼暖紙模式">📜 護眼</button>
+      <button class="pill-btn" onclick="openHelp()">❓ NotebookLM</button>
+      <button class="pill-btn" onclick="refreshContent(this)">🔄 更新</button>
     </div>
   </header>
 
-  <div class="toolbar">
-    <div class="tabs" id="typeTabs">
-      <button class="tab-btn active" data-type="all">全部</button>
-      <button class="tab-btn" data-type="report">📊 週報</button>
-      <button class="tab-btn" data-type="cheatsheet">📖 講義</button>
-      <button class="tab-btn" data-type="wrong">📝 錯題</button>
-    </div>
-    <select id="subjFilter" class="subj-select" aria-label="科目">
-      <option value="all">全部科目</option>
-      <option value="總覽">總覽</option>
-      <option value="國文">國文</option>
-      <option value="社會">社會</option>
-      <option value="英文">英文</option>
-      <option value="數學">數學</option>
-      <option value="自然">自然</option>
-    </select>
-  </div>
+  <div class="workspace" id="workspace">
+    <aside class="sidebar">
+      <div class="week-meta">
+        <div class="week-meta-date" id="weekDateLabel"></div>
+        <div class="week-meta-sum" id="weekSummary"></div>
+      </div>
 
-  <div class="main">
-    <aside class="sidebar" id="sidebar"></aside>
+      <div class="seg-control" id="typeTabs">
+        <button class="seg-btn active" data-type="all">全部</button>
+        <button class="seg-btn" data-type="report">週報</button>
+        <button class="seg-btn" data-type="cheatsheet">講義</button>
+        <button class="seg-btn" data-type="wrong">錯題</button>
+      </div>
+
+      <select id="subjFilter" class="subj-select" aria-label="篩選科目">
+        <option value="all">全部科目</option>
+        <option value="總覽">總覽</option>
+        <option value="國文">國文</option>
+        <option value="英文">英文</option>
+        <option value="數學">數學</option>
+        <option value="社會">社會</option>
+        <option value="自然">自然</option>
+      </select>
+
+      <div class="nav-list" id="sidebar"></div>
+    </aside>
+
     <main class="viewer">
       <div class="viewer-bar">
-        <a id="openNewTab" class="open-link" href="#" target="_blank" style="display:none;">在新分頁開啟 ↗</a>
+        <span class="crumb" id="crumbText">載入中...</span>
+        <a id="openNewTab" class="open-link" href="#" target="_blank" style="display:none;">新分頁開啟 ↗</a>
       </div>
       <iframe id="previewFrame" src="about:blank"></iframe>
     </main>
@@ -269,7 +377,21 @@
     let selectedType = 'all';
     let activeFile = '';
 
+    function toggleSidebar() {
+      document.getElementById('workspace').classList.toggle('collapsed');
+    }
+
+    function toggleWarm() {
+      const on = document.body.classList.toggle('warm-mode');
+      localStorage.setItem('study_warm_mode', on ? '1' : '0');
+      document.getElementById('warmBtn').textContent = on ? '☀️ 清爽' : '📜 護眼';
+    }
+
     async function init() {
+      if (localStorage.getItem('study_warm_mode') === '1') {
+        document.body.classList.add('warm-mode');
+        document.getElementById('warmBtn').textContent = '☀️ 清爽';
+      }
       try {
         const res = await fetch('manifest.json?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP error');
@@ -290,9 +412,9 @@
         selectedWeek = e.target.value;
         render(true);
       });
-      document.querySelectorAll('#typeTabs .tab-btn').forEach(btn => {
+      document.querySelectorAll('#typeTabs .seg-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('#typeTabs .tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('#typeTabs .seg-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           selectedType = btn.dataset.type;
           render(true);
@@ -309,15 +431,13 @@
       const sidebar = document.getElementById('sidebar');
       sidebar.innerHTML = '';
       let firstItem = null;
-      const typeIcons = { report: '📊', cheatsheet: '📖', wrong: '📝' };
+      const kindMap = { report: '週報', cheatsheet: '講義', wrong: '錯題' };
 
       const w = manifestData.weeks.find(x => x.date === selectedWeek);
       if (!w) return;
 
-      const badge = document.createElement('div');
-      badge.className = 'week-badge';
-      badge.textContent = `📅 週次：${w.label}`;
-      sidebar.appendChild(badge);
+      document.getElementById('weekDateLabel').textContent = `週次 ${w.label}`;
+      document.getElementById('weekSummary').textContent = w.summary || '';
 
       const items = w.items.filter(it =>
         (selectedSubj === 'all' || it.subject === selectedSubj) &&
@@ -326,7 +446,7 @@
 
       if (items.length === 0) {
         const empty = document.createElement('div');
-        empty.style.cssText = 'padding:16px; color:#64748b; font-size:0.9rem;';
+        empty.style.cssText = 'padding:18px 10px; color:#94a3b8; font-size:0.86rem; text-align:center;';
         empty.textContent = '此篩選條件下沒有項目';
         sidebar.appendChild(empty);
         return;
@@ -336,20 +456,27 @@
         if (!firstItem) firstItem = it;
         const card = document.createElement('div');
         card.className = 'item-card' + (it.file === activeFile ? ' active' : '');
-        card.innerHTML = `<span>${typeIcons[it.type] || '📄'}</span><span>${it.title}</span>`;
-        card.addEventListener('click', () => selectItem(it, card));
+        card.innerHTML = `
+          <div class="item-left">
+            <span class="subj-dot dot-${it.subject}"></span>
+            <span class="item-title">${it.title}</span>
+          </div>
+          <span class="item-kind">${kindMap[it.type] || ''}</span>
+        `;
+        card.addEventListener('click', () => selectItem(it, card, w.date));
         sidebar.appendChild(card);
       });
 
       if (autoSelectFirst && firstItem) {
-        selectItem(firstItem, sidebar.querySelector('.item-card'));
+        selectItem(firstItem, sidebar.querySelector('.item-card'), w.date);
       }
     }
 
-    function selectItem(it, cardEl) {
+    function selectItem(it, cardEl, weekDate) {
       activeFile = it.file;
       document.querySelectorAll('.item-card').forEach(c => c.classList.remove('active'));
       if (cardEl) cardEl.classList.add('active');
+      document.getElementById('crumbText').textContent = `${weekDate}  /  ${it.title}`;
       const link = document.getElementById('openNewTab');
       link.href = it.file;
       link.style.display = 'inline';
@@ -358,7 +485,7 @@
 
     async function refreshContent(btn) {
       const orig = btn.textContent;
-      btn.textContent = '⏳ 更新中...';
+      btn.textContent = '⏳ 更新中';
       try {
         const res = await fetch('manifest.json?t=' + Date.now(), { cache: 'no-store' });
         if (res.ok) {
@@ -392,6 +519,7 @@
     function openHelp() {
       activeFile = 'help.html';
       document.querySelectorAll('.item-card').forEach(c => c.classList.remove('active'));
+      document.getElementById('crumbText').textContent = 'NotebookLM 國中生複習 Prompt 指南';
       const link = document.getElementById('openNewTab');
       link.href = 'help.html';
       link.style.display = 'inline';
