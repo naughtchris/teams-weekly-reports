@@ -102,6 +102,41 @@
 請優先針對學生答錯率最高、最容易搞混的觀念出卡。</div>
       <button class="copy-btn" onclick="copyPrompt('p5', this)">📋 複製學習卡 Prompt</button>
     </section>
+
+    <section class="card" style="border-color:#93c5fd; background:#f8fbff;">
+      <div class="card-head">
+        <h2>🎯 6. 個人化段考弱點復習講義（80/20 火力分配）</h2>
+        <span class="tag" style="background:#dbeafe; color:#1e40af;">跨週整合・段考衝刺</span>
+      </div>
+      <p class="tip"><strong>💡 搭配 NotebookLM 功能建議：</strong></p>
+      <ul class="tip" style="margin:0 0 10px 0; padding-left:20px; color:#334155;">
+        <li><strong>來源勾選</strong>：同時勾選<strong>多週的單科錯題 <code>.md</code></strong>＋該科<strong>單元重點講義</strong>（建議分科製作，精準度最高）。</li>
+        <li><strong>產出方式</strong>：在「<strong>報告（Report）→ 自訂</strong>」或直接於「<strong>對話框</strong>」貼上以下 Prompt；產出後可按「儲存至筆記」。</li>
+        <li><strong>延伸搭配</strong>：將存下來的講義筆記<strong>重新勾選為來源</strong>，再一鍵產生「<strong>心智圖</strong>（看單元架構）」、「<strong>學習卡</strong>（背 10 條防呆紅線）」與「<strong>語音導覽</strong>（考前用聽的）」。</li>
+      </ul>
+      <div class="prompt-box" id="p6">請根據我目前勾選的所有來源（包含多週的錯題紀錄，以及若有勾選的單元重點講義），為一位台灣國一學生編寫一份「個人化段考弱點復習講義」（使用繁體中文）。
+
+【核心編排原則：80/20 火力分配】
+1. 結構上請依照「段考單元順序」由淺入深編排，確保考前知識地圖完整。
+2. 篇幅分配上請嚴格執行「弱點導向」：
+   - 錯題本中【從未出錯】的基礎觀念：每個概念只用 1～2 句精簡口訣或公式帶過即可，絕不長篇大論。
+   - 錯題本中【重複出錯】或屬於【觀念混淆／題意不懂】的盲點：佔據整份講義 80% 的篇幅，必須展開深度解析、易混淆對比與實戰防呆步驟。
+3. 語氣貼近台灣國一課綱與老師考前叮嚀，直白、好讀、條理分明。
+
+【講義架構】
+一、考前弱點診斷雷達（跨週慣性錯誤統計）
+統計這幾週錯題中重複出現最多次的 3～5 個「高風險核心盲點」，標註它們分別出現在哪個單元，以及學生最常想歪的思考路徑。
+
+二、各單元重點與盲點精講（依章節順序）
+針對每個單元，依序列出：
+1. 【單元核心地圖】：用條列式列出本單元必考的公式、規則或脈絡（精簡版）。
+2. 【個人化踩雷對照表】：用 Markdown 表格整理本單元出現過的錯題盲點，欄位為：【易錯考點】｜【當時怎麼想歪的】｜【正確破題第一步】。
+3. 【改編實戰例題】（每單元 1～2 題）：根據錯題本的弱點，改數字或換問法設計代表性例題，並附上「解題關鍵動作」與「防呆檢查點」。
+
+三、進考場前 15 分鐘：個人專屬 10 條防呆紅線
+濃縮整份講義，寫出 10 條考前最後一秒必看的檢查清單（例如：「看到題目問『何者錯誤』，立刻用筆把『錯誤』圈起來」）。</div>
+      <button class="copy-btn" onclick="copyPrompt('p6', this)">📋 複製段考衝刺講義 Prompt</button>
+    </section>
   </div>
 
   <script>
