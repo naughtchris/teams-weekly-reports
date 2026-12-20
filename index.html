@@ -183,6 +183,7 @@
         <select id="weekFilter"></select>
       </div>
       <button onclick="openHelp()" style="background:rgba(255,255,255,0.18); color:#fff; border:1px solid rgba(255,255,255,0.3); padding:7px 12px; border-radius:10px; cursor:pointer; font-size:0.86rem; font-weight:600;">❓ NotebookLM 指南</button>
+      <button onclick="refreshContent(this)" style="background:rgba(255,255,255,0.18); color:#fff; border:1px solid rgba(255,255,255,0.3); padding:7px 12px; border-radius:10px; cursor:pointer; font-size:0.86rem; font-weight:600;">🔄 更新內容</button>
     </div>
   </header>
 
@@ -270,7 +271,7 @@
 
     async function init() {
       try {
-        const res = await fetch('manifest.json');
+        const res = await fetch('manifest.json?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP error');
         manifestData = await res.json();
       } catch (e) {
@@ -353,6 +354,39 @@
       link.href = it.file;
       link.style.display = 'inline';
       document.getElementById('previewFrame').src = it.file;
+    }
+
+    async function refreshContent(btn) {
+      const orig = btn.textContent;
+      btn.textContent = '⏳ 更新中...';
+      try {
+        const res = await fetch('manifest.json?t=' + Date.now(), { cache: 'no-store' });
+        if (res.ok) {
+          manifestData = await res.json();
+          const weekSelect = document.getElementById('weekFilter');
+          weekSelect.innerHTML = '';
+          manifestData.weeks.forEach((w, idx) => {
+            const opt = document.createElement('option');
+            opt.value = w.date;
+            opt.textContent = `${w.date} (${w.label})`;
+            weekSelect.appendChild(opt);
+            if (idx === 0 && !manifestData.weeks.some(x => x.date === selectedWeek)) {
+              selectedWeek = w.date;
+            }
+          });
+          weekSelect.value = selectedWeek;
+          render(false);
+          if (activeFile) {
+            document.getElementById('previewFrame').src = activeFile + '?t=' + Date.now();
+          }
+          btn.textContent = '✅ 已更新';
+        } else {
+          window.location.reload();
+        }
+      } catch (e) {
+        window.location.reload();
+      }
+      setTimeout(() => { btn.textContent = orig; }, 1500);
     }
 
     function openHelp() {
