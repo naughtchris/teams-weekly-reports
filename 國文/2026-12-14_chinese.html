@@ -163,6 +163,16 @@
       .card { box-shadow: none; break-inside: avoid; }
       .quiz-box { border-style: solid; }
     }
+  
+    body.warm-mode { background: #f4efe6 !important; }
+    body.warm-mode .card, body.warm-mode .container, body.warm-mode .q-card, body.warm-mode .passage-box { background: #fcfaf5 !important; border-color: rgba(92,74,52,0.14) !important; }
+    .toc-bar { position: sticky; top: 0; z-index: 15; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 14px; margin: -8px 0 18px 0; background: rgba(255,255,255,0.9); backdrop-filter: blur(8px); border: 1px solid rgba(15,23,42,0.08); border-radius: 12px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }
+    body.warm-mode .toc-bar { background: rgba(252,250,245,0.92); }
+    .toc-link { font-size: 0.84rem; font-weight: 600; color: #334155; text-decoration: none; padding: 4px 10px; border-radius: 999px; background: #f1f5f9; transition: all 0.15s; }
+    .toc-link:hover { background: #eef2ff; color: #3b5bdb; }
+    html { scroll-behavior: smooth; }
+    @media print { .toc-bar { display: none !important; } }
+
   </style>
 </head>
 <body>
@@ -174,11 +184,13 @@
       </div>
       <button class="print-btn" onclick="window.print()">🖨️ 列印 / 存成 PDF</button>
     </header>
+    <nav class="toc-bar"><a class="toc-link" href="#sec-1">不靠猜！回文章畫出「關鍵證據」</a><a class="toc-link" href="#sec-2">認清他們是誰，再也不會張冠李戴！</a><a class="toc-link" href="#sec-3">同一個詞，放在不同句子裡意思可能完全不同！</a></nav>
+
 
     <!-- 閱讀偵探 -->
     <section class="card detective">
       <span class="badge">🕵️ 第一關：閱讀測驗破案術</span>
-      <h2>不靠猜！回文章畫出「關鍵證據」</h2>
+      <h2 id="sec-1">不靠猜！回文章畫出「關鍵證據」</h2>
 
       <div class="clue-card">
         <h4>案件 1：《浮生六記》— 蘭花為什麼枯死了？</h4>
@@ -226,7 +238,7 @@
     <!-- 古人角色卡 -->
     <section class="card heroes">
       <span class="badge">🎭 第二關：國學常識・古人角色卡</span>
-      <h2>認清他們是誰，再也不會張冠李戴！</h2>
+      <h2 id="sec-2">認清他們是誰，再也不會張冠李戴！</h2>
 
       <div class="grid-2">
         <div class="hero-box">
@@ -263,7 +275,7 @@
     <!-- 一詞多義 -->
     <section class="card words">
       <span class="badge">🔄 第三關：一詞多義變身秀</span>
-      <h2>同一個詞，放在不同句子裡意思可能完全不同！</h2>
+      <h2 id="sec-3">同一個詞，放在不同句子裡意思可能完全不同！</h2>
 
       <table>
         <thead>
@@ -291,5 +303,15 @@
       fb.style.display = 'block';
     }
   </script>
+
+<script>
+  if (localStorage.getItem('study_warm_mode') === '1') document.body.classList.add('warm-mode');
+  window.addEventListener('message', function(e) {
+    if (e.data && e.data.type === 'warm-mode') {
+      document.body.classList.toggle('warm-mode', !!e.data.enabled);
+    }
+  });
+</script>
+
 </body>
 </html>

@@ -1,5 +1,8 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>國一學生 自然科錯題彙整（週次：2026-12-15 ~ 2026-12-20）</title><style>
 :root { --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#64748b; --border:rgba(15,23,42,0.08); --primary:#3b5bdb; --wrong-bg:#fef2f2; --wrong-tx:#b91c1c; --right-bg:#f0fdf4; --right-tx:#15803d; }
+body.warm-mode { --bg:#f4efe6; --card:#fcfaf5; --border:rgba(92,74,52,0.12); }
+body.warm-mode .toolbar { background:rgba(252,250,245,0.92); }
+body.warm-mode .passage-box, body.warm-mode .q-opts, body.warm-mode .ans-box { background:#f7f2e8; }
 * { box-sizing:border-box; }
 body { font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; margin:0; padding:0 20px 36px 20px; -webkit-font-smoothing:antialiased; }
 .toolbar { position:sticky; top:0; z-index:20; background:rgba(255,255,255,0.9); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); padding:12px 20px; margin:0 -20px 22px -20px; }
@@ -103,6 +106,10 @@ function toggleMaster(btn, idx) {
   updateProgress();
 }
 window.addEventListener('DOMContentLoaded', () => {
+  if (localStorage.getItem('study_warm_mode') === '1') document.body.classList.add('warm-mode');
+  window.addEventListener('message', e => {
+    if (e.data && e.data.type === 'warm-mode') document.body.classList.toggle('warm-mode', !!e.data.enabled);
+  });
   const data = loadMastered();
   document.querySelectorAll('.q-card').forEach((card, idx) => {
     if (data[idx]) {

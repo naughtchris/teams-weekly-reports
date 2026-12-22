@@ -10,7 +10,17 @@ hr{border:none;border-top:1px solid #e5e7eb;margin:20px 0}
 code{background:#f3f4f6;padding:2px 5px;border-radius:4px;font-size:0.9em}
 .print-btn{float:right;padding:8px 16px;background:#2563eb;color:#fff;border:none;border-radius:8px;cursor:pointer}
 @media print{.print-btn{display:none}}
-</style></head><body><div class="container"><button class="print-btn" onclick="window.print()">列印 / 存成 PDF</button><h1>國一學生 學習狀況與成績週報（週次：2026-12-07 ~ 2026-12-14）</h1>
+
+    body.warm-mode { background: #f4efe6 !important; }
+    body.warm-mode .card, body.warm-mode .container, body.warm-mode .q-card, body.warm-mode .passage-box { background: #fcfaf5 !important; border-color: rgba(92,74,52,0.14) !important; }
+    .toc-bar { position: sticky; top: 0; z-index: 15; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 14px; margin: -8px 0 18px 0; background: rgba(255,255,255,0.9); backdrop-filter: blur(8px); border: 1px solid rgba(15,23,42,0.08); border-radius: 12px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }
+    body.warm-mode .toc-bar { background: rgba(252,250,245,0.92); }
+    .toc-link { font-size: 0.84rem; font-weight: 600; color: #334155; text-decoration: none; padding: 4px 10px; border-radius: 999px; background: #f1f5f9; transition: all 0.15s; }
+    .toc-link:hover { background: #eef2ff; color: #3b5bdb; }
+    html { scroll-behavior: smooth; }
+    @media print { .toc-bar { display: none !important; } }
+
+  </style></head><body><div class="container"><button class="print-btn" onclick="window.print()">列印 / 存成 PDF</button><h1>國一學生 學習狀況與成績週報（週次：2026-12-07 ~ 2026-12-14）</h1>
 <h2>一、 本週學習指標總覽</h2>
 <table><thead><tr><th>指標項目</th><th>本週數據</th></tr></thead><tbody>
 <tr><td><strong>完成測驗數</strong></td><td>7 份（國文 2 份、社會 5 份）</td></tr>
@@ -46,4 +56,14 @@ code{background:#f3f4f6;padding:2px 5px;border-radius:4px;font-size:0.9em}
 <p>1. <strong>進步亮點</strong>：地理 L5 從 12/09 的 50 分進步至 12/12 的 84 分；12/09 有主動使用 AI 助教釐清氣壓與氣溫觀念。</p>
 <p>2. <strong>國中國文</strong>：閱讀理解與主旨推論（30 分）、詩文文意人物推判需加強（建議搭配 <code>國文/2026-12-14_chinese.html</code> 原文找線索練習）。</p>
 <p>3. <strong>國中社會</strong>：地理天氣要素／預報、歷史國際貿易／三大古圳、公民班會規則需鞏固（建議搭配 <code>社會/2026-12-14_social.html</code> 複習）。</p>
-<p>4. <strong>國中英語／數學</strong>：優先消化錯題庫中累積的英文（30 題）與數學 1-1（14 題）。</p></div></body></html>
+<p>4. <strong>國中英語／數學</strong>：優先消化錯題庫中累積的英文（30 題）與數學 1-1（14 題）。</p></div>
+<script>
+  if (localStorage.getItem('study_warm_mode') === '1') document.body.classList.add('warm-mode');
+  window.addEventListener('message', function(e) {
+    if (e.data && e.data.type === 'warm-mode') {
+      document.body.classList.toggle('warm-mode', !!e.data.enabled);
+    }
+  });
+</script>
+
+</body></html>

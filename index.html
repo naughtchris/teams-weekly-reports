@@ -281,6 +281,7 @@
     </div>
     <div class="header-actions">
       <select id="weekFilter" class="week-select" aria-label="切換週次"></select>
+      <button class="pill-btn" onclick="openTrends()">📈 趨勢</button>
       <button class="pill-btn" id="warmBtn" onclick="toggleWarm()" title="切換護眼暖紙模式">📜 護眼</button>
       <button class="pill-btn" onclick="openHelp()">❓ NotebookLM</button>
       <button class="pill-btn" onclick="refreshContent(this)">🔄 更新</button>
@@ -381,10 +382,19 @@
       document.getElementById('workspace').classList.toggle('collapsed');
     }
 
+    function syncWarmToFrame() {
+      const frame = document.getElementById('previewFrame');
+      const on = document.body.classList.contains('warm-mode');
+      if (frame && frame.contentWindow) {
+        try { frame.contentWindow.postMessage({ type: 'warm-mode', enabled: on }, '*'); } catch (e) {}
+      }
+    }
+
     function toggleWarm() {
       const on = document.body.classList.toggle('warm-mode');
       localStorage.setItem('study_warm_mode', on ? '1' : '0');
       document.getElementById('warmBtn').textContent = on ? '☀️ 清爽' : '📜 護眼';
+      syncWarmToFrame();
     }
 
     async function init() {
@@ -516,6 +526,16 @@
       setTimeout(() => { btn.textContent = orig; }, 1500);
     }
 
+    function openTrends() {
+      activeFile = 'trends.html';
+      document.querySelectorAll('.item-card').forEach(c => c.classList.remove('active'));
+      document.getElementById('crumbText').textContent = '跨週學習進步趨勢與儀表板';
+      const link = document.getElementById('openNewTab');
+      link.href = 'trends.html';
+      link.style.display = 'inline';
+      document.getElementById('previewFrame').src = 'trends.html';
+    }
+
     function openHelp() {
       activeFile = 'help.html';
       document.querySelectorAll('.item-card').forEach(c => c.classList.remove('active'));
@@ -526,6 +546,7 @@
       document.getElementById('previewFrame').src = 'help.html';
     }
 
+    document.getElementById('previewFrame').addEventListener('load', syncWarmToFrame);
     init();
   </script>
 </body>

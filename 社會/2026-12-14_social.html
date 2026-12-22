@@ -131,6 +131,16 @@
       .print-btn { display: none; }
       .card { box-shadow: none; break-inside: avoid; }
     }
+  
+    body.warm-mode { background: #f4efe6 !important; }
+    body.warm-mode .card, body.warm-mode .container, body.warm-mode .q-card, body.warm-mode .passage-box { background: #fcfaf5 !important; border-color: rgba(92,74,52,0.14) !important; }
+    .toc-bar { position: sticky; top: 0; z-index: 15; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 14px; margin: -8px 0 18px 0; background: rgba(255,255,255,0.9); backdrop-filter: blur(8px); border: 1px solid rgba(15,23,42,0.08); border-radius: 12px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }
+    body.warm-mode .toc-bar { background: rgba(252,250,245,0.92); }
+    .toc-link { font-size: 0.84rem; font-weight: 600; color: #334155; text-decoration: none; padding: 4px 10px; border-radius: 999px; background: #f1f5f9; transition: all 0.15s; }
+    .toc-link:hover { background: #eef2ff; color: #3b5bdb; }
+    html { scroll-behavior: smooth; }
+    @media print { .toc-bar { display: none !important; } }
+
   </style>
 </head>
 <body>
@@ -142,11 +152,13 @@
       </div>
       <button class="print-btn" onclick="window.print()">🖨️ 列印 / 存成 PDF</button>
     </header>
+    <nav class="toc-bar"><a class="toc-link" href="#sec-1">天氣與氣候</a><a class="toc-link" href="#sec-2">清代臺灣的拓墾與開港通商</a><a class="toc-link" href="#sec-3">校園權利與班會規則</a></nav>
+
 
     <!-- 地理 -->
     <section class="card geo">
       <span class="badge">🌍 地理 L5</span>
-      <h2>天氣與氣候</h2>
+      <h2 id="sec-1">天氣與氣候</h2>
 
       <div class="grid-2">
         <div class="mini-box">
@@ -196,7 +208,7 @@
     <!-- 歷史 -->
     <section class="card his">
       <span class="badge">📜 歷史 L5</span>
-      <h2>清代臺灣的拓墾與開港通商</h2>
+      <h2 id="sec-2">清代臺灣的拓墾與開港通商</h2>
 
       <h3>🌊 清代四大古圳（地點 ＋ 建造者 ＋ 水圳名稱）</h3>
       <table>
@@ -234,7 +246,7 @@
     <!-- 公民 -->
     <section class="card civ">
       <span class="badge">⚖️ 公民 L5</span>
-      <h2>校園權利與班會規則</h2>
+      <h2 id="sec-3">校園權利與班會規則</h2>
 
       <div class="grid-2">
         <div class="mini-box">
@@ -258,5 +270,15 @@
       </div>
     </section>
   </div>
+
+<script>
+  if (localStorage.getItem('study_warm_mode') === '1') document.body.classList.add('warm-mode');
+  window.addEventListener('message', function(e) {
+    if (e.data && e.data.type === 'warm-mode') {
+      document.body.classList.toggle('warm-mode', !!e.data.enabled);
+    }
+  });
+</script>
+
 </body>
 </html>

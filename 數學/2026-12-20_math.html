@@ -24,6 +24,16 @@
     li { margin-bottom:6px; }
     code { background:#f1f5f9; padding:2px 6px; border-radius:4px; font-weight:600; }
     @media print { body{background:#fff;padding:0} .print-btn{display:none} .card{box-shadow:none;break-inside:avoid} }
+  
+    body.warm-mode { background: #f4efe6 !important; }
+    body.warm-mode .card, body.warm-mode .container, body.warm-mode .q-card, body.warm-mode .passage-box { background: #fcfaf5 !important; border-color: rgba(92,74,52,0.14) !important; }
+    .toc-bar { position: sticky; top: 0; z-index: 15; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 14px; margin: -8px 0 18px 0; background: rgba(255,255,255,0.9); backdrop-filter: blur(8px); border: 1px solid rgba(15,23,42,0.08); border-radius: 12px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }
+    body.warm-mode .toc-bar { background: rgba(252,250,245,0.92); }
+    .toc-link { font-size: 0.84rem; font-weight: 600; color: #334155; text-decoration: none; padding: 4px 10px; border-radius: 999px; background: #f1f5f9; transition: all 0.15s; }
+    .toc-link:hover { background: #eef2ff; color: #3b5bdb; }
+    html { scroll-behavior: smooth; }
+    @media print { .toc-bar { display: none !important; } }
+
   </style>
 </head>
 <body>
@@ -35,14 +45,16 @@
       </div>
       <button class="print-btn" onclick="window.print()">🖨️ 列印 / 存成 PDF</button>
     </header>
+    <nav class="toc-bar"><a class="toc-link" href="#sec-1">🗺️ 1. 單元知識地圖</a><a class="toc-link" href="#sec-2">📚 2. 系統化核心觀念</a><a class="toc-link" href="#sec-3">⚠️ 3. 本週錯題地雷區</a><a class="toc-link" href="#sec-4">✅ 4. 考前 3 分鐘自我檢核</a></nav>
+
 
     <section class="card">
-      <h2>🗺️ 1. 單元知識地圖</h2>
+      <h2 id="sec-1">🗺️ 1. 單元知識地圖</h2>
       <p>第三章「一元一次方程式」是整個國中代數的地基，核心步驟固定只有 3 步：<strong>① 設未知數 <code>x</code> → ② 依語意正確列式（注意括號！）→ ③ 移項求解並驗算</strong>。</p>
     </section>
 
     <section class="card">
-      <h2>📚 2. 系統化核心觀念</h2>
+      <h2 id="sec-2">📚 2. 系統化核心觀念</h2>
       <table>
         <thead>
           <tr><th>中文語句</th><th>正確代數式</th><th>說明</th></tr>
@@ -63,7 +75,7 @@
     </section>
 
     <section class="card">
-      <h2>⚠️ 3. 本週錯題地雷區</h2>
+      <h2 id="sec-3">⚠️ 3. 本週錯題地雷區</h2>
       <div class="trap-box">
         <ul>
           <li><strong>括號陷阱</strong>：「比 x 的 9 倍小 4」千萬不要寫成 <code>9(x - 4)</code>！記住口訣：<strong>由左到右照語意翻，出現「某數加減後再幾倍」才加括號</strong>。</li>
@@ -73,7 +85,7 @@
     </section>
 
     <section class="card">
-      <h2>✅ 4. 考前 3 分鐘自我檢核</h2>
+      <h2 id="sec-4">✅ 4. 考前 3 分鐘自我檢核</h2>
       <div class="check-box">
         <ul>
           <li>□ 我能一眼分辨 <code>9x - 4 = 32</code> 與 <code>9(x - 4) = 32</code> 中文敘述的不同嗎？</li>
@@ -83,5 +95,15 @@
       </div>
     </section>
   </div>
+
+<script>
+  if (localStorage.getItem('study_warm_mode') === '1') document.body.classList.add('warm-mode');
+  window.addEventListener('message', function(e) {
+    if (e.data && e.data.type === 'warm-mode') {
+      document.body.classList.toggle('warm-mode', !!e.data.enabled);
+    }
+  });
+</script>
+
 </body>
 </html>
