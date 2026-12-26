@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>跨週學習進步趨勢與儀表板</title>
+  <title>跨週學習進步趨勢與掌握進度總覽</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -45,10 +45,26 @@
     .card .desc { font-size: 0.86rem; color: var(--secondary); margin: 0 0 16px 0; }
 
     .chart-wrap { width: 100%; overflow-x: auto; }
-    svg { width: 100%; height: auto; min-width: 520px; display: block; }
+    svg { width: 100%; height: auto; min-width: 560px; display: block; }
     .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-size: 0.84rem; color: var(--secondary); }
     .leg-item { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
     .leg-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+    .mastery-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .m-item {
+      display: block; text-decoration: none; color: inherit;
+      padding: 13px 15px; border-radius: 12px; border: 1px solid var(--border);
+      background: rgba(248, 250, 252, 0.7); transition: all 0.15s;
+    }
+    body.warm-mode .m-item { background: rgba(245, 240, 229, 0.6); }
+    .m-item:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .m-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .m-week { font-size: 0.74rem; color: var(--muted); font-weight: 700; }
+    .m-pct { font-size: 0.78rem; font-weight: 700; color: var(--accent); }
+    .m-pct.done { color: #059669; }
+    .m-title { font-size: 0.92rem; font-weight: 700; margin-bottom: 8px; }
+    .m-track { height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .m-fill { height: 100%; background: linear-gradient(90deg, #3b5bdb, #10b981); border-radius: 999px; }
 
     .milestone-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
     .ms {
@@ -63,80 +79,89 @@
 <body>
   <div class="container">
     <div class="page-head">
-      <h1>📈 跨週學習進步趨勢與儀表板</h1>
-      <p>追蹤週期：2026-12-01 ～ 2026-12-20（共 3 週、19 份測驗紀錄）</p>
+      <h1>📈 跨週學習進步趨勢與掌握進度</h1>
+      <p>追蹤週期：2026-12-01 ～ 2026-12-26（共 4 週、27 份測驗紀錄）</p>
     </div>
 
     <div class="kpi-grid">
       <div class="kpi">
         <div class="kpi-label">累計完成測驗</div>
-        <div class="kpi-val">19 份</div>
-        <div class="kpi-sub">本週完成 8 份（+14%）</div>
+        <div class="kpi-val">27 份</div>
+        <div class="kpi-sub">本週完成 8 份（穩定節奏）</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">本週最大進步</div>
-        <div class="kpi-val">+35.2 分</div>
-        <div class="kpi-sub">自然 Ch4：44 → 79.2 分</div>
+        <div class="kpi-val">+40 分</div>
+        <div class="kpi-sub">國學常識-4：30 → 70 分</div>
       </div>
       <div class="kpi">
-        <div class="kpi-label">英文錯題庫消化</div>
-        <div class="kpi-val">22 題</div>
-        <div class="kpi-sub">較上週 30 題減少 8 題</div>
+        <div class="kpi-label">英文錯題庫</div>
+        <div class="kpi-val">0 題</div>
+        <div class="kpi-sub">30 → 22 → 0 全部歸零！</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">待完成指派任務</div>
         <div class="kpi-val">5 項</div>
-        <div class="kpi-sub" style="color:#d97706;">含社會假日作業 50 題</div>
+        <div class="kpi-sub" style="color:#d97706;">國文 2 項・社會 3 項</div>
       </div>
     </div>
+
+    <section class="card">
+      <h2>🎯 各週單科錯題掌握進度總覽</h2>
+      <p class="desc">即時同步本機瀏覽器的自測掌握紀錄（點擊任一卡片可直接開始練習未掌握題目）</p>
+      <div class="mastery-list" id="masteryList"></div>
+    </section>
 
     <section class="card">
       <h2>各科跨週平均分數趨勢</h2>
       <p class="desc">各科依當週實際測驗平均分數獨立繪製（不混算跨科目總平均）</p>
       <div class="chart-wrap">
-        <svg viewBox="0 0 680 280" role="img" aria-label="各科跨週平均分數趨勢圖">
-          <!-- Horizontal grid lines -->
+        <svg viewBox="0 0 740 285" role="img" aria-label="各科跨週平均分數趨勢圖">
           <g stroke="#e2e8f0" stroke-width="1">
-            <line x1="60" y1="30" x2="640" y2="30" />
-            <line x1="60" y1="75" x2="640" y2="75" />
-            <line x1="60" y1="120" x2="640" y2="120" />
-            <line x1="60" y1="165" x2="640" y2="165" />
-            <line x1="60" y1="210" x2="640" y2="210" />
-            <line x1="60" y1="240" x2="640" y2="240" stroke="#94a3b8" />
+            <line x1="60" y1="30" x2="700" y2="30" />
+            <line x1="60" y1="72" x2="700" y2="72" />
+            <line x1="60" y1="114" x2="700" y2="114" />
+            <line x1="60" y1="156" x2="700" y2="156" />
+            <line x1="60" y1="198" x2="700" y2="198" />
+            <line x1="60" y1="240" x2="700" y2="240" stroke="#94a3b8" />
           </g>
-          <!-- Y-axis labels (0 to 100: y = 240 - score * 2.1) -->
           <g fill="#64748b" font-size="11" text-anchor="end">
             <text x="50" y="34">100</text>
-            <text x="50" y="79">80</text>
-            <text x="50" y="124">60</text>
-            <text x="50" y="169">40</text>
-            <text x="50" y="214">20</text>
+            <text x="50" y="76">80</text>
+            <text x="50" y="118">60</text>
+            <text x="50" y="160">40</text>
+            <text x="50" y="202">20</text>
             <text x="50" y="244">0</text>
           </g>
-          <!-- X-axis labels -->
           <g fill="#334155" font-size="12" font-weight="600" text-anchor="middle">
-            <text x="150" y="264">12/01 ~ 12/06</text>
-            <text x="350" y="264">12/07 ~ 12/14</text>
-            <text x="550" y="264">12/15 ~ 12/20</text>
+            <text x="130" y="266">12/01~12/06</text>
+            <text x="300" y="266">12/07~12/14</text>
+            <text x="470" y="266">12/15~12/20</text>
+            <text x="640" y="266">12/21~12/26</text>
           </g>
 
-          <!-- 國文線 (44.7 -> 50.0 -> 40.4): y = 240 - s*2.1 -->
-          <polyline fill="none" stroke="#e11d48" stroke-width="3" points="150,146.1 350,135.0 550,155.2" />
-          <circle cx="150" cy="146.1" r="5.5" fill="#e11d48" /><text x="150" y="136" fill="#e11d48" font-size="11" font-weight="700" text-anchor="middle">44.7</text>
-          <circle cx="350" cy="135.0" r="5.5" fill="#e11d48" /><text x="350" y="124" fill="#e11d48" font-size="11" font-weight="700" text-anchor="middle">50.0</text>
-          <circle cx="550" cy="155.2" r="5.5" fill="#e11d48" /><text x="550" y="173" fill="#e11d48" font-size="11" font-weight="700" text-anchor="middle">40.4</text>
+          <!-- 國文線 (44.7 -> 50.0 -> 40.4 -> 59.0): y = 240 - s*2.1 -->
+          <polyline fill="none" stroke="#e11d48" stroke-width="3" points="130,146.1 300,135.0 470,155.2 640,116.1" />
+          <circle cx="130" cy="146.1" r="5" fill="#e11d48" /><text x="130" y="136" fill="#e11d48" font-size="11" font-weight="700" text-anchor="middle">44.7</text>
+          <circle cx="300" cy="135.0" r="5" fill="#e11d48" /><text x="300" y="124" fill="#e11d48" font-size="11" font-weight="700" text-anchor="middle">50.0</text>
+          <circle cx="470" cy="155.2" r="5" fill="#e11d48" /><text x="470" y="172" fill="#e11d48" font-size="11" font-weight="700" text-anchor="middle">40.4</text>
+          <circle cx="640" cy="116.1" r="5.5" fill="#e11d48" /><text x="640" y="133" fill="#e11d48" font-size="11" font-weight="700" text-anchor="middle">國文 59.0</text>
 
-          <!-- 社會點 (12/14: 69.4) -->
-          <circle cx="350" cy="94.3" r="6" fill="#0284c7" /><text x="350" y="83" fill="#0284c7" font-size="11" font-weight="700" text-anchor="middle">社會 69.4</text>
+          <!-- 社會線 (12/14: 69.4 -> 12/26: 71.5) -->
+          <polyline fill="none" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="5,4" points="300,94.3 640,89.9" />
+          <circle cx="300" cy="94.3" r="5.5" fill="#0284c7" /><text x="300" y="83" fill="#0284c7" font-size="11" font-weight="700" text-anchor="middle">社會 69.4</text>
+          <circle cx="640" cy="89.9" r="5.5" fill="#0284c7" /><text x="640" y="79" fill="#0284c7" font-size="11" font-weight="700" text-anchor="middle">社會 71.5</text>
 
-          <!-- 自然點 (12/20: 61.6) -->
-          <circle cx="550" cy="110.6" r="6" fill="#059669" /><text x="550" y="99" fill="#059669" font-size="11" font-weight="700" text-anchor="middle">自然 61.6</text>
+          <!-- 自然線 (12/20: 61.6 -> 12/26: 69.5) -->
+          <polyline fill="none" stroke="#059669" stroke-width="3" points="470,110.6 640,94.1" />
+          <circle cx="470" cy="110.6" r="5.5" fill="#059669" /><text x="470" y="99" fill="#059669" font-size="11" font-weight="700" text-anchor="middle">自然 61.6</text>
+          <circle cx="640" cy="94.1" r="5.5" fill="#059669" /><text x="688" y="102" fill="#059669" font-size="11" font-weight="700" text-anchor="middle">自然 69.5</text>
 
           <!-- 數學點 (12/20: 60.0) -->
-          <circle cx="550" cy="114.0" r="5.5" fill="#6366f1" /><text x="598" y="118" fill="#6366f1" font-size="11" font-weight="700" text-anchor="start">數學 60.0</text>
+          <circle cx="470" cy="114.0" r="5" fill="#6366f1" /><text x="470" y="131" fill="#6366f1" font-size="11" font-weight="700" text-anchor="middle">數學 60.0</text>
 
           <!-- 英文點 (12/06: 28.0) -->
-          <circle cx="150" cy="181.2" r="6" fill="#d97706" /><text x="150" y="200" fill="#d97706" font-size="11" font-weight="700" text-anchor="middle">英文 28.0</text>
+          <circle cx="130" cy="181.2" r="5.5" fill="#d97706" /><text x="130" y="200" fill="#d97706" font-size="11" font-weight="700" text-anchor="middle">英文 28.0</text>
         </svg>
       </div>
       <div class="legend">
@@ -153,31 +178,85 @@
       <p class="desc">每次補考與複習後皆能看見明顯成長</p>
       <div class="milestone-grid">
         <div class="ms">
-          <div class="ms-tag">12/16 自然・生物 Ch4</div>
-          <div class="ms-title">44 分 → 79.2 分（+35.2）</div>
-          <div class="ms-desc">訂正 16 題後立即進行 AI 補考，正確率大幅躍升至近 80%。</div>
+          <div class="ms-tag">12/24 國文・國學常識-4 & 閱讀測驗</div>
+          <div class="ms-title">30→70 分 / 56→80 分</div>
+          <div class="ms-desc">國文單週平均從上週 40.4 分大躍進至 59.0 分！</div>
         </div>
         <div class="ms">
-          <div class="ms-tag">12/09 → 12/12 社會・地理 L5</div>
-          <div class="ms-title">50 分 → 84 分（+34.0）</div>
-          <div class="ms-desc">搭配 AI 助教釐清氣壓與氣溫關係後，週末作業一舉考出 84 分。</div>
+          <div class="ms-tag">12/22 自然・生物週考</div>
+          <div class="ms-title">64 分 → 75 分（週均 69.5）</div>
+          <div class="ms-desc">連續兩週自然科平均穩定攀升（61.6 → 69.5 分）。</div>
         </div>
         <div class="ms">
-          <div class="ms-tag">12/14 → 12/20 英文錯題庫</div>
-          <div class="ms-title">待複習 30 題 → 22 題</div>
-          <div class="ms-desc">持續穩步消化累積的英文錯題，同時恢復數學自主評量練習。</div>
+          <div class="ms-tag">12/26 英文錯題庫</div>
+          <div class="ms-title">待複習 30 → 22 → 0 題</div>
+          <div class="ms-desc">成功將英文自我評量與複習卷錯題全部清空歸零！</div>
         </div>
       </div>
     </section>
   </div>
 
   <script>
-    if (localStorage.getItem('study_warm_mode') === '1') document.body.classList.add('warm-mode');
-    window.addEventListener('message', e => {
-      if (e.data && e.data.type === 'warm-mode') {
-        document.body.classList.toggle('warm-mode', !!e.data.enabled);
+    const FALLBACK_WRONG_ITEMS = [
+      { week: '2026-12-26', title: '國文錯題 (16)', file: '國文/2026-12-26_wrong_chinese.html', total: 16 },
+      { week: '2026-12-26', title: '自然錯題 (23)', file: '自然/2026-12-26_wrong_science.html', total: 23 },
+      { week: '2026-12-26', title: '社會錯題 (21)', file: '社會/2026-12-26_wrong_social.html', total: 21 },
+      { week: '2026-12-20', title: '國文錯題 (32)', file: '國文/2026-12-20_wrong_chinese.html', total: 32 },
+      { week: '2026-12-20', title: '自然錯題 (19)', file: '自然/2026-12-20_wrong_science.html', total: 19 },
+      { week: '2026-12-20', title: '數學錯題 (2)', file: '數學/2026-12-20_wrong_math.html', total: 2 },
+      { week: '2026-12-14', title: '社會錯題 (43)', file: '社會/2026-12-14_wrong_social.html', total: 43 },
+      { week: '2026-12-14', title: '國文錯題 (10)', file: '國文/2026-12-14_wrong_chinese.html', total: 10 },
+      { week: '2026-12-06', title: '英文錯題 (30)', file: '英文/2026-12-06_wrong_english.html', total: 30 },
+      { week: '2026-12-06', title: '國文錯題 (28)', file: '國文/2026-12-06_wrong_chinese.html', total: 28 }
+    ];
+
+    function renderMastery(items) {
+      let store = {};
+      try { store = JSON.parse(localStorage.getItem('study_mastery_v2') || '{}'); } catch {}
+      const box = document.getElementById('masteryList');
+      box.innerHTML = '';
+      items.forEach(it => {
+        const rec = store[it.file] || { done: 0, total: it.total || 0 };
+        const total = rec.total || it.total || 0;
+        const done = rec.done || 0;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        const a = document.createElement('a');
+        a.className = 'm-item';
+        a.href = it.file;
+        a.innerHTML = `
+          <div class="m-head">
+            <span class="m-week">📅 ${it.week}</span>
+            <span class="m-pct ${pct === 100 && total > 0 ? 'done' : ''}">${done} / ${total} 題 (${pct}%)</span>
+          </div>
+          <div class="m-title">${it.title}</div>
+          <div class="m-track"><div class="m-fill" style="width:${pct}%"></div></div>
+        `;
+        box.appendChild(a);
+      });
+    }
+
+    async function init() {
+      if (localStorage.getItem('study_warm_mode') === '1') document.body.classList.add('warm-mode');
+      window.addEventListener('message', e => {
+        if (e.data && e.data.type === 'warm-mode') document.body.classList.toggle('warm-mode', !!e.data.enabled);
+      });
+      try {
+        const res = await fetch('manifest.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('err');
+        const m = await res.json();
+        const list = [];
+        m.weeks.forEach(w => {
+          w.items.filter(i => i.type === 'wrong' && i.subject !== '總覽').forEach(i => {
+            const numMatch = i.title.match(/\((\d+)\)/);
+            list.push({ week: w.date, title: i.title, file: i.file, total: numMatch ? parseInt(numMatch[1], 10) : 0 });
+          });
+        });
+        renderMastery(list.length ? list : FALLBACK_WRONG_ITEMS);
+      } catch {
+        renderMastery(FALLBACK_WRONG_ITEMS);
       }
-    });
+    }
+    init();
   </script>
 </body>
 </html>
