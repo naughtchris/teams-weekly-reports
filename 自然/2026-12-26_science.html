@@ -31,17 +31,16 @@
     ul { margin:6px 0; padding-left:20px; }
     li { margin-bottom:6px; }
     @media print { body{background:#fff;padding:0} .print-btn,.toc-bar{display:none !important} .card{box-shadow:none;break-inside:avoid} }
-  
+
     /* ACTIVE_RECALL_STYLE_START */
     .cloze-btn { margin-left:auto; padding:4px 12px; border-radius:999px; border:1px solid #3b5bdb; background:#fff; color:#3b5bdb; font-size:0.82rem; font-weight:700; cursor:pointer; font-family:inherit; transition:all 0.15s; }
     .cloze-btn:hover, .cloze-btn.active { background:#3b5bdb; color:#fff; }
-    body.cloze-mode .card strong, body.cloze-mode .card .highlight { background:#cbd5e1 !important; color:transparent !important; border-radius:4px; padding:0 5px; cursor:pointer; user-select:none; transition:all 0.15s; }
-    body.cloze-mode .card h2 strong, body.cloze-mode .card h3 strong, body.cloze-mode .card h4 strong, body.cloze-mode .card .trap-box > strong:first-child { background:transparent !important; color:inherit !important; cursor:default; }
-    body.cloze-mode .card strong.revealed, body.cloze-mode .card .highlight.revealed { background:#fef08a !important; color:#0f172a !important; }
+    body.cloze-mode .cloze-target { background:#cbd5e1 !important; color:transparent !important; border-radius:4px; padding:0 5px; cursor:pointer; user-select:none; transition:all 0.15s; }
+    body.cloze-mode .cloze-target.revealed { background:#fef08a !important; color:#0f172a !important; }
     .check-box li { cursor:pointer; list-style:none; margin-left:-14px; padding:4px 8px; border-radius:6px; transition:background 0.15s; }
     .check-box li:hover { background:rgba(5,150,105,0.08); }
     .check-box li.checked { color:#047857; text-decoration:line-through; opacity:0.8; }
-    @media print { .cloze-btn { display:none !important; } body.cloze-mode .card strong, body.cloze-mode .card .highlight { background:transparent !important; color:inherit !important; } }
+    @media print { .cloze-btn { display:none !important; } body.cloze-mode .cloze-target { background:transparent !important; color:inherit !important; } }
     /* ACTIVE_RECALL_STYLE_END */
 
   </style>
@@ -137,11 +136,29 @@
 <script>
 (function() {
   const CHECK_KEY = 'handout_checks_' + location.pathname;
+  function isWorthBlanking(el) {
+    if (el.classList.contains('cloze') || el.classList.contains('highlight')) return true;
+    // Skip headings, warning prefixes, and first-column table labels
+    if (el.closest('h1,h2,h3,h4,.check-box')) return false;
+    const td = el.closest('td');
+    if (td && td.cellIndex === 0) return false;
+    const txt = (el.textContent || '').trim();
+    if (!txt || txt.length > 26) return false;
+    if (/^(⚠️|💡|步驟|案件|口訣|記法|記憶點|提醒|註)/.test(txt)) return false;
+    // Skip leading label/question in an <li> or <p> (e.g., "<li><strong>澎湖少雨原因</strong>：...")
+    const parent = el.parentElement;
+    if (parent && (parent.tagName === 'LI' || parent.tagName === 'P')) {
+      const firstEl = parent.firstElementChild;
+      const nextText = (el.nextSibling && el.nextSibling.nodeType === 3) ? el.nextSibling.textContent.trim() : '';
+      if (firstEl === el && (/^[：:？?]/.test(nextText) || /[：:？?]$/.test(txt))) return false;
+    }
+    return true;
+  }
   function toggleCloze(btn) {
     const on = document.body.classList.toggle('cloze-mode');
     btn.classList.toggle('active', on);
-    btn.textContent = on ? '👁️ 結束挖空自測' : '🎯 關鍵字挖空自測';
-    if (!on) document.querySelectorAll('.revealed').forEach(el => el.classList.remove('revealed'));
+    btn.textContent = on ? '👁️ 結束挖空自測' : '🎯 考點挖空自測';
+    if (!on) document.querySelectorAll('.cloze-target.revealed').forEach(el => el.classList.remove('revealed'));
   }
   window.toggleCloze = toggleCloze;
   document.addEventListener('DOMContentLoaded', () => {
@@ -149,14 +166,19 @@
     if (toc && !toc.querySelector('.cloze-btn')) {
       const btn = document.createElement('button');
       btn.className = 'cloze-btn';
-      btn.textContent = '🎯 關鍵字挖空自測';
+      btn.textContent = '🎯 考點挖空自測';
       btn.onclick = () => toggleCloze(btn);
       toc.appendChild(btn);
     }
-    document.querySelectorAll('.card strong, .card .highlight').forEach(el => {
-      el.addEventListener('click', () => {
-        if (document.body.classList.contains('cloze-mode')) el.classList.toggle('revealed');
-      });
+    const explicit = document.querySelectorAll('.card .cloze');
+    const candidates = explicit.length > 0 ? explicit : document.querySelectorAll('.card strong, .card .highlight');
+    candidates.forEach(el => {
+      if (isWorthBlanking(el)) {
+        el.classList.add('cloze-target');
+        el.addEventListener('click', () => {
+          if (document.body.classList.contains('cloze-mode')) el.classList.toggle('revealed');
+        });
+      }
     });
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem(CHECK_KEY) || '{}'); } catch {}
