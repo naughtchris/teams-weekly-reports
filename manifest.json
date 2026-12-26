@@ -2,6 +2,21 @@
   "title": "國一學習追蹤與錯題複習週報",
   "weeks": [
     {
+      "date": "2026-12-26",
+      "label": "2026-12-21 ~ 12-26",
+      "summary": "完成 8 份測驗（國文 4、自然 2、社會 2），英文錯題庫歸零！國學常識 30→70、閱讀測驗 56→80、生物 64→75。",
+      "items": [
+        { "title": "學習週報", "subject": "總覽", "type": "report", "file": "週報/2026-12-26_review.html" },
+        { "title": "國文・系統講義", "subject": "國文", "type": "cheatsheet", "file": "國文/2026-12-26_chinese.html" },
+        { "title": "自然・系統講義", "subject": "自然", "type": "cheatsheet", "file": "自然/2026-12-26_science.html" },
+        { "title": "社會・系統講義", "subject": "社會", "type": "cheatsheet", "file": "社會/2026-12-26_social.html" },
+        { "title": "總錯題 (60)", "subject": "總覽", "type": "wrong", "file": "單週錯題/2026-12-26_wrong.html" },
+        { "title": "國文錯題 (16)", "subject": "國文", "type": "wrong", "file": "國文/2026-12-26_wrong_chinese.html" },
+        { "title": "自然錯題 (23)", "subject": "自然", "type": "wrong", "file": "自然/2026-12-26_wrong_science.html" },
+        { "title": "社會錯題 (21)", "subject": "社會", "type": "wrong", "file": "社會/2026-12-26_wrong_social.html" }
+      ]
+    },
+    {
       "date": "2026-12-20",
       "label": "2026-12-15 ~ 12-20",
       "summary": "完成 8 份測驗（國文 5、自然 2、數學 1），生物 Ch4 補考進步至 79.2 分；待完成任務 5 項（含社會假日作業）。",

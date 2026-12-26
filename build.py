@@ -295,7 +295,7 @@ def build():
 
     if INDEX_PATH.exists():
         index_html = INDEX_PATH.read_text(encoding="utf-8")
-        pattern = r"const FALLBACK_MANIFEST = \{[\s\S]*?\};\s*(?=\r?\n\s*let manifestData)"
+        pattern = r"const FALLBACK_MANIFEST = \{[\s\S]*?\n\};"
         replacement = f"const FALLBACK_MANIFEST = {manifest_json};"
         new_html, count = re.subn(pattern, replacement, index_html, count=1)
         if count == 1:

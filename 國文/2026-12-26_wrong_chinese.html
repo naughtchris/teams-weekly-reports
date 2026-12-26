@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>國一學生 國文科錯題彙整（週次：2026-12-21 ~ 2026-12-26）</title><style>
+:root { --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#64748b; --border:rgba(15,23,42,0.08); --primary:#3b5bdb; --wrong-bg:#fef2f2; --wrong-tx:#b91c1c; --right-bg:#f0fdf4; --right-tx:#15803d; }
+body.warm-mode { --bg:#f4efe6; --card:#fcfaf5; --border:rgba(92,74,52,0.12); }
+body.warm-mode .toolbar { background:rgba(252,250,245,0.92); }
+body.warm-mode .passage-box, body.warm-mode .q-opts, body.warm-mode .ans-box { background:#f7f2e8; }
+* { box-sizing:border-box; }
+body { font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; margin:0; padding:0 20px 36px 20px; -webkit-font-smoothing:antialiased; }
+.toolbar { position:sticky; top:0; z-index:20; background:rgba(255,255,255,0.9); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); padding:12px 20px; margin:0 -20px 22px -20px; }
+.toolbar-top { max-width:880px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; }
+.toolbar-title { font-weight:700; font-size:1.02rem; color:#0f172a; }
+.toolbar-btns { display:flex; flex-wrap:wrap; gap:8px; }
+.progress-wrap { max-width:880px; margin:10px auto 0 auto; display:flex; align-items:center; gap:10px; font-size:0.8rem; color:var(--muted); font-weight:600; }
+.progress-track { flex:1; height:6px; background:#e2e8f0; border-radius:999px; overflow:hidden; }
+.progress-fill { height:100%; width:0%; background:linear-gradient(90deg,#3b5bdb,#10b981); border-radius:999px; transition:width 0.25s ease; }
+.btn { padding:6px 13px; border-radius:8px; border:1px solid rgba(15,23,42,0.14); background:#fff; cursor:pointer; font-size:0.84rem; font-weight:600; color:#334155; font-family:inherit; transition:all 0.15s; }
+.btn:hover { background:#eef2ff; border-color:var(--primary); color:var(--primary); }
+.btn-primary { background:var(--primary); color:#fff; border-color:var(--primary); }
+.btn-primary:hover { background:#364fc7; color:#fff; }
+.container { max-width:880px; margin:0 auto; }
+h2.exam-title { font-size:1.08rem; color:#1e293b; background:#eef2ff; border-left:4px solid var(--primary); padding:10px 16px; border-radius:0 10px 10px 0; margin:28px 0 14px 0; }
+h3.group-title { font-size:0.96rem; color:#334155; margin:18px 0 8px 0; padding-left:10px; border-left:3px solid #94a3b8; }
+.passage-box { background:#fff; border:1px solid var(--border); border-left:4px solid #cbd5e1; border-radius:10px; padding:16px 18px; margin-bottom:14px; font-size:0.94rem; color:#334155; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
+.q-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px 22px; margin-bottom:14px; box-shadow:0 2px 8px rgba(15,23,42,0.03); transition:border-color 0.2s, opacity 0.2s; }
+.q-card.mastered { border-color:#86efac; background:#fcfffd; }
+.q-header { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:10px; }
+.q-num { display:inline-block; background:#eef2ff; color:var(--primary); font-weight:700; font-size:0.82rem; padding:2px 10px; border-radius:999px; margin-right:8px; }
+.q-stem { font-weight:600; font-size:0.97rem; color:#0f172a; }
+.q-imgs { display:flex; flex-wrap:wrap; gap:10px; margin:10px 0; }
+.q-img { max-width:100%; height:auto; max-height:360px; border:1px solid var(--border); border-radius:10px; background:#fff; padding:4px; }
+.q-opts { margin:10px 0; padding:12px 16px; background:#f8fafc; border:1px solid var(--border); border-radius:10px; font-size:0.93rem; }
+.q-opt-line { margin:4px 0; }
+.ans-box { margin-top:12px; padding:14px 16px; background:#fafafa; border:1px solid var(--border); border-radius:10px; font-size:0.92rem; }
+.ans-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:6px; }
+.badge-wrong { background:var(--wrong-bg); color:var(--wrong-tx); padding:3px 10px; border-radius:6px; font-weight:700; font-size:0.84rem; }
+.badge-right { background:var(--right-bg); color:var(--right-tx); padding:3px 10px; border-radius:6px; font-weight:700; font-size:0.84rem; }
+.ans-exp { color:#475569; margin-top:6px; }
+.card-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.toggle-one, .master-btn { padding:5px 12px; font-size:0.82rem; border-radius:7px; border:1px solid rgba(15,23,42,0.14); background:#fff; cursor:pointer; color:#475569; font-weight:600; font-family:inherit; transition:all 0.15s; }
+.toggle-one:hover { background:#eef2ff; border-color:var(--primary); color:var(--primary); }
+.master-btn.done { background:#dcfce7; border-color:#22c55e; color:#15803d; }
+.is-hidden .ans-box { display:none; }
+@media print {
+  .toolbar, .card-actions { display:none !important; }
+  body { background:#fff; padding:0; }
+  .q-card { box-shadow:none; break-inside:avoid; }
+}
+</style></head><body><div class="toolbar"><div class="toolbar-top"><div class="toolbar-title">國一學生 國文科錯題彙整（週次：2026-12-21 ~ 2026-12-26）</div><div class="toolbar-btns"><button class="btn btn-primary" onclick="toggleAll(false)">🙈 全部遮蔽</button><button class="btn" onclick="toggleAll(true)">👁️ 全部顯示</button><button class="btn" onclick="window.print()">🖨️ 列印</button></div></div><div class="progress-wrap"><span id="progText">已掌握 0 題</span><div class="progress-track"><div class="progress-fill" id="progFill"></div></div></div></div><div class="container"><div class="passage-box">本週國文 4 份測驗共 <strong>16 題錯題</strong>，保留完整閱讀原文、題幹、全部選項、學生作答、正確答案與解析。</div>
+<h2 class="exam-title">1. 國學常識-4（國中國文・小考，115/12/24，交卷 12/25，30 分，錯 7 題）</h2>
+<div class="q-card"><div class="q-header"><div class="q-stem"><span class="q-num">第 2 題</span>餐飲業者以「易牙」為名，是因為易牙是齊桓公的廚師，善烹調，店家以此顯示其廚藝不凡。以下商家名稱，何者未運用此原則？</div></div><div class="q-opts"><div class="q-opt-line">(Ａ) 「李太白」啤酒屋</div><div class="q-opt-line">(Ｂ) 「孟軻」口才訓練班</div><div class="q-opt-line">(Ｃ) 「周濂溪」蓮花培育中心</div><div class="q-opt-line">(Ｄ) 「花木蘭」花藝工作坊</div></div><div class="ans-box"><div class="ans-row"><span class="badge-wrong">❌ 當初作答：(Ａ) 「李太白」啤酒屋</span><span class="badge-right">✅ 正確答案：(Ｄ) 「花木蘭」花藝工作坊</span></div><div class="ans-exp">💡 <strong>解析：</strong>(Ｄ)木蘭是代父從軍，孝、勇的典範。</div></div><div class="card-actions"><button class="toggle-one" onclick="toggleOne(this)">🙈 隱藏解答</button><button class="master-btn" onclick="toggleMaster(this, 0)">○ 標記已掌握</button></div></div>
+<div class="q-card"><div class="q-header"><div class="q-stem"><span class="q-num">第 3 題</span>下列「　」中的字詞，何者完全使用正確？</div></div><div class="q-opts"><div class="q-opt-line">(Ａ) 將軍下令「即時」出發，不得延誤／幸好動作快，才能「及時」搭上飛機</div><div class="q-opt-line">(Ｂ) 他因為段考考差了就自甘「墜落」／那一架斷了線的風箏，不知「墮落」在何處</div><div class="q-opt-line">(Ｃ) 大家要培養「功德」心，不亂丟垃圾／他熱心助人，默默的做了許多「公德」</div><div class="q-opt-line">(Ｄ) 環保的重要性，由此可見「一般」／「一斑」而言，地段越好，租金越貴</div></div><div class="ans-box"><div class="ans-row"><span class="badge-wrong">❌ 當初作答：(Ｃ)</span><span class="badge-right">✅ 正確答案：(Ａ) 將軍下令「即時」出發，不得延誤／幸好動作快，才能「及時」搭上飛機</span></div><div class="ans-exp">💡 <strong>解析：</strong>(Ｂ)自甘「墮落」／「墜落」在何處(Ｃ)「公德」心／許多「功德」(Ｄ)可見「一斑」／「一般」而言。</div></div><div class="card-actions"><button class="toggle-one" onclick="toggleOne(this)">🙈 隱藏解答</button><button class="master-btn" onclick="toggleMaster(this, 1)">○ 標記已掌握</button></div></div>
+<div class="q-card"><div class="q-header"><div class="q-stem"><span class="q-num">第 4 題</span>下列「　」中詞語，何者可用（　）內詞語替代？</div></div><div class="q-opts"><div class="q-opt-line">(Ａ) 「逐日」把牛拴了→（整天）</div><div class="q-opt-line">(Ｂ) 「間或」點綴以輕微的詼諧→（偶爾）</div><div class="q-opt-line">(Ｃ) 被雷電震懾得氣脫「委頓」→（停頓）</div><div class="q-opt-line">(Ｄ) 她長大後變得很「雍容」大方→（矜持）</div></div><div class="ans-box"><div class="ans-row"><span class="badge-wrong">❌ 當初作答：(Ｄ)</span><span class="badge-right">✅ 正確答案：(Ｂ) 「間或」點綴以輕微的詼諧→（偶爾）</span></div><div class="ans-exp">💡 <strong>解析：</strong>(Ａ)「逐日」指每天(Ｃ)「委頓」形容疲困頹廢(Ｄ)「雍容」形容高貴大方，有威儀的樣子。</div></div><div class="card-actions"><button class="toggle-one" onclick="toggleOne(this)">🙈 隱藏解答</button><button class="master-btn" onclick="toggleMaster(this, 2)">○ 標記已掌握</button></div></div>
+<div class="q-card"><div class="q-header"><div class="q-stem"><span class="q-num">第 6 題</span>昱安在網路書店找到一本其中收錄有提及植物的唐詩全集，叫《唐詩植物園》。關於這本書的敘述，何者正確？</div></div><div class="q-opts"><div class="q-opt-line">(Ａ) 書裡可找到蘇東坡的〈題西林壁〉</div><div class="q-opt-line">(Ｂ) 想賞析關於牡丹的詩，可以從中翻閱</div><div class="q-opt-line">(Ｃ) 書中的詩每一首都有押韻與對仗</div><div class="q-opt-line">(Ｄ) 其中除了五言作品，還有四、七言詩</div></div><div class="ans-box"><div class="ans-row"><span class="badge-wrong">❌ 當初作答：(Ｄ)</span><span class="badge-right">✅ 正確答案：(Ｂ) 想賞析關於牡丹的詩，可以從中翻閱</span></div><div class="ans-exp">💡 <strong>解析：</strong>(Ａ)蘇東坡是北宋人(Ｃ)絕句不需要對仗(Ｄ)唐詩中沒有四言詩。</div></div><div class="card-actions"><button class="toggle-one" onclick="toggleOne(this)">🙈 隱藏解答</button><button class="master-btn" onclick="toggleMaster(this, 3)">○ 標記已掌握</button></div></div>
+<div class="q-card"><div class="q-header"><div class="q-stem"><span class="q-num">第 8 題</span>下列文句中的詞語，何者使用最恰當？〔113.會考〕</div></div><div class="q-opts"><div class="q-opt-line">(Ａ) 飲食應注重營養均衡，五穀不分才健康</div><div class="q-opt-line">(Ｂ) 這房子經歷風災依然堅固，真是不愧屋漏</div><div class="q-opt-line">(Ｃ) 使用儀器以蠡測海後，他終於得到準確數據</div><div class="q-opt-line">(Ｄ) 對於行將就木之人，世間的一切已無須牽掛。</div></div><div class="ans-box"><div class="ans-row"><span class="badge-wrong">❌ 當初作答：(Ｃ)</span><span class="badge-right">✅ 正確答案：(Ｄ) 對於行將就木之人，世間的一切已無須牽掛。</span></div><div class="ans-exp">💡 <strong>解析：</strong>(Ｄ)行將就木：年紀已大，壽命將盡。(Ａ)五穀不分：指脫離現實，昏昧無知，並非表達健康的飲食(Ｂ)不愧屋漏：處事光明正大，即使在無人之處，亦持心端正，無愧於神明。不適合用於形容屋子堅固(Ｃ)以蠡測海：見聞短小淺陋。不適合用來說明儀器測量的狀況。</div></div><div class="card-actions"><button class="toggle-one" onclick="toggleOne(this)">🙈 隱藏解答</button><button class="master-btn" onclick="toggleMaster(this, 4)">○ 標記已掌握</button></div></div>
+<div class="q-card"><div class="q-header"><div class="q-stem"><span class="q-num">第 9 題</span>「山中一夜╱『(甲)無夢(乙)像千萬隻山靈的眼睛(丙)天光從蛇藤的臂膀之隙流瀉下來(丁)卻被吹落在臉上的葉子拍醒』╱好奇地打量著我。」上述『　』中的句子順序有誤，請問下列何者還原正確？</div></div><div class="q-opts"><div class="q-opt-line">(Ａ) (丙)(甲)(丁)(乙)</div><div class="q-opt-line">(Ｂ) (甲)(丙)(丁)(乙)</div><div class="q-opt-line">(Ｃ) (甲)(丁)(丙)(乙)</div><div class="q-opt-line">(Ｄ) (乙)(丙)(丁)(甲)</div></div><div class="ans-box"><div class="ans-row"><span class="badge-wrong">❌ 當初作答：(Ａ)</span><span class="badge-right">✅ 正確答案：(Ｃ) (甲)(丁)(丙)(乙)</span></div><div class="ans-exp">💡 <strong>解析：</strong>因為夜裡睡覺常會作夢，「山中一夜」卻未「作夢」，故接(甲)。「好奇地打量著我」可判斷前一句為(乙)，「卻」是一個連詞，且句子中有「拍醒」，所以(甲)(丁)連在一起，如此可推測出答案為(Ｃ)。</div></div><div class="card-actions"><button class="toggle-one" onclick="toggleOne(this)">🙈 隱藏解答</button><button class="master-btn" onclick="toggleMaster(this, 5)">○ 標記已掌握</button></div></div>
+<div class="q-card"><div class="q-header"><div class="q-stem"><span class="q-num">第 10 題</span>下列文句「　」中的詞語，何者使用正確？</div></div><div class="q-opts"><div class="q-opt-line">(Ａ) 你千萬不要相信他的「溢美」之詞，他一向慣於奉承他人</div><div class="q-opt-line">(Ｂ) 新任主管的性格「精簡」幹練，部門員工們各各不敢怠慢</div><div class="q-opt-line">(Ｃ) 這位學者十分「榮膺」前賢的教導，並在生活中努力實踐</div><div class="q-opt-line">(Ｄ) 為了凸顯反對者的立場，他們在會議上極力「糾葛」議案</div></div><div class="ans-box"><div class="ans-row"><span class="badge-wrong">❌ 當初作答：(Ｄ)</span><span class="badge-right">✅ 正確答案：(Ａ) 你千萬不要相信他的「溢美」之詞，他一向慣於奉承他人</span></div><div class="ans-exp">💡 <strong>解析：</strong>(Ａ)過分的讚美。(Ｂ)精練簡要。宜改為「精明」(Ｃ)稱揚人受官任職之辭。宜改為「服膺」（記在心中，不會忘記）(Ｄ)糾纏牽連。宜改為「杯葛」（集體抵制）。</div></div><div class="card-actions"><button class="toggle-one" onclick="toggleOne(this)">🙈 隱藏解答</button><button class="master-btn" onclick="toggleMaster(this, 6)">○ 標記已掌握</button></div></div>
+<h2 class="exam-title">2. 國學常識-4(AI補考卷)（國中國文・補考卷，115/12/24，交卷 12/25，70 分，錯 3 題）</h2>
+<div class="q-card"><div class="q-header"><div class="q-stem"><span class="q-num">第 2 題</span>由兩個意義不同的詞組合在一起，只取其中一個詞的意義，稱為「偏義複詞」，下列何者屬之？</div></div><div class="q-opts"><div class="q-opt-line">(Ａ) 日本賞雪之旅讓人難以「忘懷」</div><div class="q-opt-line">(Ｂ) 世態炎涼，如人飲水，「冷暖」自知</div><div class="q-opt-line">(Ｃ) 他在地方上很有地位，意見足以「左右」大家的看法</div><div class="q-opt-line">(Ｄ) 人與人相處，「摩擦」是無法避免的事。</div></div><div class="ans-box"><div class="ans-row"><span class="badge-wrong">❌ 當初作答：(Ｄ)</span><span class="badge-right">✅ 正確答案：(Ａ) 日本賞雪之旅讓人難以「忘懷」</span></div><div class="ans-exp">💡 <strong>解析：</strong>(Ａ)只有「忘（忘記）」的意思(Ｂ)比喻世態炎涼，兩字各有其義(Ｃ)控制、指揮，兩字各有其義(Ｄ)同義複詞。</div></div><div class="card-actions"><button class="toggle-one" onclick="toggleOne(this)">🙈 隱藏解答</button><button class="master-btn" onclick="toggleMaster(this, 7)">○ 標記已掌握</button></div></div>
+<div class="q-card"><div class="q-header"><div class="q-stem"><span class="q-num">第 3 題</span>中國字趣味橫生，例如「斗」字有時解釋成「小」，有時解作「大」的意思。下列文句「　」中的詞語，何者解釋為「大」的意思？</div></div><div class="q-opts"><div class="q-opt-line">(Ａ) 士可殺不可辱，我豈能為了「斗斛」之祿侮辱自己的人格</div><div class="q-opt-line">(Ｂ) 這間「斗室」只能容膝，敬請海涵</div><div class="q-opt-line">(Ｃ) 為了公司營運著想，我「斗膽」諫言，希望老闆您能多加深思</div><div class="q-opt-line">(Ｄ) 「斗筲」之人最容易斤斤計較，還是保持距離較好</div></div><div class="ans-box"><div class="ans-row"><span class="badge-wrong">❌ 當初作答：(Ｂ)</span><span class="badge-right">✅ 正確答案：(Ｃ) 為了公司營運著想，我「斗膽」諫言，希望老闆您能多加深思</span></div><div class="ans-exp">💡 <strong>解析：</strong>(Ａ)斗斛：微薄的俸祿(Ｂ)斗室：小房間(Ｃ)斗膽：大膽(Ｄ)斗筲：指度量狹小。筲，音ㄕㄠ，竹器。</div></div><div class="card-actions"><button class="toggle-one" onclick="toggleOne(this)">🙈 隱藏解答</button><button class="master-btn" onclick="toggleMaster(this, 8)">○ 標記已掌握</button></div></div>
+<div class="q-card"><div class="q-header"><div class="q-stem"><span class="q-num">第 4 題</span>下列文句「　」中的詞語，何者替換後文意相同？</div></div><div class="q-opts"><div class="q-opt-line">(Ａ) 詐騙集團無孔不入、無所不在的囂張行徑，令人相當「不齒」→不恥</div><div class="q-opt-line">(Ｂ) 經過多年的努力，宗緯總算在星光歌唱競賽中得到評審的「青睞」→排斥</div><div class="q-opt-line">(Ｃ) 新聞採訪應呈現第一手的資料，不宜使用「輾轉」得知的消息→間接</div><div class="q-opt-line">(Ｄ) 「睥睨」一切的生活態度容易阻礙個人的智慧增長，而造成自我封閉→重視</div></div><div class="ans-box"><div class="ans-row"><span class="badge-wrong">❌ 當初作答：(Ａ)</span><span class="badge-right">✅ 正確答案：(Ｃ) 新聞採訪應呈現第一手的資料，不宜使用「輾轉」得知的消息→間接</span></div><div class="ans-exp">💡 <strong>解析：</strong>(Ａ)不齒：不屑與之同列，表示極端鄙視。不恥：不會感到羞恥(Ｂ)青睞：賞識(Ｄ)睥睨，音ㄅㄧˋ　ㄋㄧˋ，輕視、瞧不起。</div></div><div class="card-actions"><button class="toggle-one" onclick="toggleOne(this)">🙈 隱藏解答</button><button class="master-btn" onclick="toggleMaster(this, 9)">○ 標記已掌握</button></div></div>
+<h2 class="exam-title">3. 12/23-閱讀測驗（國中國文・小考，115/12/23，交卷 12/24，56 分，錯 5 題）</h2>
+<h3 class="group-title">題組一：炸寒單</h3>
+<div class="passage-box">「北天燈、南蜂炮、東寒單」是每年開春重頭戲。炸寒單這項臺東特有的民俗活動曾吸引Discovery頻道前往拍攝。臺東市長說，炸寒單的歷史背景已不可考，目前所知的是，清朝時期臺灣各地都有「炸寒單」活動，日據時代曾一度暫停，目前只剩下臺東還保有這項傳統，以大同街巷子裡的玄武宮最知名。<br>相傳寒單爺生性怕冷，天寒時即心痛，因此當寒單爺出巡時，信眾皆以火炮為財神爺驅寒取暖，所以有「寒單爺」的稱謂。<br>寒單爺出巡時，一般將寒單爺的神像綁在竹椅子上，椅腳再綁上兩根長竹竿，由四名年輕人輪流上轎扮寒單。上轎者須赤裸上半身，只穿一條紅色短褲、頭裹紅布巾（用來保護頭髮、耳朵、眼睛和頭部）、手拿一把榕樹枝葉（保護眼睛及遮擋鞭炮），寒單爺面塗五顏六色。當沿途的居民聽到銅鑼聲，知道寒單爺的神像來了，就點燃鞭炮對準年輕人所扮的寒單爺身上丟去，而他們依然表現出毫無畏懼的樣子。（記者呂宋／臺東報導）</div>
+<div class="q-card"><div class="q-header"><div class="q-stem"><span class="q-num">第 5 (1) 題</span>根據本則有關「炸寒單」的報導，下列何者敘述正確？</div></div><div class="q-opts"><div class="q-opt-line">(Ａ) 「寒單爺」因其出生清寒而有此稱號</div><div class="q-opt-line">(Ｂ) 「炸寒單」的民俗活動源自於清朝</div><div class="q-opt-line">(Ｃ) 「炸寒單」從清朝至今傳承不輟</div><div class="q-opt-line">(Ｄ) 現在臺灣只剩臺東有「炸寒單」的儀式。</div></div><div class="ans-box"><div class="ans-row"><span class="badge-wrong">❌ 當初作答：(Ｂ)</span><span class="badge-right">✅ 正確答案：(Ｄ) 現在臺灣只剩臺東有「炸寒單」的儀式。</span></div><div class="ans-exp">💡 <strong>解析：</strong>(Ａ)因其生性怕冷(Ｂ)炸寒單的歷史背景已不可考(Ｃ)日據時代曾一度暫停。</div></div><div class="card-actions"><button class="toggle-one" onclick="toggleOne(this)">🙈 隱藏解答</button><button class="master-btn" onclick="toggleMaster(this, 10)">○ 標記已掌握</button></div></div>
+<div class="q-card"><div class="q-header"><div class="q-stem"><span class="q-num">第 6 (2) 題</span>這則新聞最後一段的重點為何？</div></div><div class="q-opts"><div class="q-opt-line">(Ａ) 介紹炸寒單的儀式過程</div><div class="q-opt-line">(Ｂ) 說明炸寒單的文化內涵</div><div class="q-opt-line">(Ｃ) 說明寒單爺的身分</div><div class="q-opt-line">(Ｄ) 介紹炸寒單的歷史背景。</div></div><div class="ans-box"><div class="ans-row"><span class="badge-wrong">❌ 當初作答：(Ｂ)</span><span class="badge-right">✅ 正確答案：(Ａ) 介紹炸寒單的儀式過程</span></div><div class="ans-exp">💡 <strong>解析：</strong>(Ａ)最後一段是在介紹炸寒單的儀式。</div></div><div class="card-actions"><button class="toggle-one" onclick="toggleOne(this)">🙈 隱藏解答</button><button class="master-btn" onclick="toggleMaster(this, 11)">○ 標記已掌握</button></div></div>
+<h3 class="group-title">題組二：司馬光〈答薛虢州謝石月屏書〉</h3>
+<div class="passage-box">日前令郎訪逮，出手筆並石月屏為贈，捧玩不勝愧喜。比來，數於都下朋從處見此屏，觀其天質圓瑩，非刻非繪，如秋高氣清，迥然在望，信乎天地之異氣、山澤之殊寶也。素心悅之，無從可得，豈意一旦不煩懇請，坐致握中。性本疏野，雅叶①所欲，雖受文錦十純②，白璧百雙，在光之愚，未為重賜。俗故忽忽，久不遑修謝，尤增悚懼。令郎注官③甚便，想加慰喜，未期接侍，倍希珍厚。（改寫自司馬光 答薛虢州謝石月屏書）〔114.會考〕<br>註：①叶：音ㄒㄧㄝˊ，符合。 ②純：計量單位，布帛一段為一純。 ③注官：按照當時的官制授職。</div>
+<div class="q-card"><div class="q-header"><div class="q-stem"><span class="q-num">第 7 (1) 題</span>根據文意脈絡，下列「　」中的詞語，何者替換後意義仍相同？</div></div><div class="q-opts"><div class="q-opt-line">(Ａ) 日前「令郎」訪逮：令尊</div><div class="q-opt-line">(Ｂ) 「比來」，數於都下朋從處見此屏：近來</div><div class="q-opt-line">(Ｃ) 豈意「一旦」不煩懇請：剎那</div><div class="q-opt-line">(Ｄ) 「俗故」忽忽：老友。</div></div><div class="ans-box"><div class="ans-row"><span class="badge-wrong">❌ 當初作答：(Ｄ)</span><span class="badge-right">✅ 正確答案：(Ｂ) 「比來」，數於都下朋從處見此屏：近來</span></div><div class="ans-exp">💡 <strong>解析：</strong>(Ｂ)「比來」，最近、近來。「比」，讀音ㄅㄧˋ。(Ａ)「令郎」，敬稱別人的兒子。「令尊」，尊稱別人的父親(Ｃ)「一旦」，忽然有一天。「剎那」，極短的時間(Ｄ)「俗故」，日常俗務、世俗瑣事。「老友」，指相交多年情感深厚的朋友。</div></div><div class="card-actions"><button class="toggle-one" onclick="toggleOne(this)">🙈 隱藏解答</button><button class="master-btn" onclick="toggleMaster(this, 12)">○ 標記已掌握</button></div></div>
+<div class="q-card"><div class="q-header"><div class="q-stem"><span class="q-num">第 8 (2) 題</span>關於文中的石月屏，下列敘述何者最恰當？</div></div><div class="q-opts"><div class="q-opt-line">(Ａ) 若不是薛虢州贈送石月屏，司馬光無從見其真貌</div><div class="q-opt-line">(Ｂ) 石月屏雖比文錦、白璧昂貴，但司馬光更重友情</div><div class="q-opt-line">(Ｃ) 司馬光初獲石月屏時雖心喜，當下仍堅守節操婉拒</div><div class="q-opt-line">(Ｄ) 石月屏自然生成，清氣可見，因此司馬光甚為喜愛。</div></div><div class="ans-box"><div class="ans-row"><span class="badge-wrong">❌ 當初作答：(Ｂ)</span><span class="badge-right">✅ 正確答案：(Ｄ) 石月屏自然生成，清氣可見，因此司馬光甚為喜愛。</span></div><div class="ans-exp">💡 <strong>解析：</strong>(Ｄ)由「觀其天質圓瑩，非刻非繪，如秋高氣清，迥然在望，信乎天地之異氣、山澤之殊寶也。素心悅之」，可知司馬光喜愛石月屏的原因。(Ａ)獲贈之前已見過石月屏(Ｂ)文中拿文錦、白璧與石月屏比較，未提及與薛虢州的友情(Ｃ)司馬光接受饋贈，未婉拒。</div></div><div class="card-actions"><button class="toggle-one" onclick="toggleOne(this)">🙈 隱藏解答</button><button class="master-btn" onclick="toggleMaster(this, 13)">○ 標記已掌握</button></div></div>
+<h3 class="group-title">題組三：梁實秋〈談友誼〉</h3>
+<div class="passage-box">古之所謂「刎頸交」，陳義過高，非常人所能企及。就是把友誼的標準降低一些，真正能稱得起朋友的還是很難得。試想一想，如有銀錢經手的事，你信得過的朋友能有幾人？在你蹭蹬失意或疾病患難之中還肯登門拜訪乃至雪中送炭的朋友又有幾人？再退一步，平素投桃報李，莫逆於心，能維持長久於不墜者，又有幾人？總角之交，如無特別利害關係以為維繫，恐怕很難在若干年後不變成為路人。富蘭克林說：「有三個朋友是忠實可靠的——老妻、老狗和現款。」妙的是這三個朋友都不是朋友。倒是亞里斯多德的一句話最乾脆：「我的朋友們啊！世界裡根本沒有朋友。」這句話近於憤世嫉俗，事實上世界上還是有朋友的，不過雖然無須打著燈籠去找，卻是像沙裡淘金而且還需要長時間地洗鍊。一旦真鑄成了友誼，便會金石同堅，永不退轉。（節錄自梁實秋〈談友誼〉）</div>
+<div class="q-card"><div class="q-header"><div class="q-stem"><span class="q-num">第 12 (3) 題</span>關於本文對於友誼的看法，下列敘述何者正確？</div></div><div class="q-opts"><div class="q-opt-line">(Ａ) 作者渴望交友能夠達到「刎頸交」的境界</div><div class="q-opt-line">(Ｂ) 真誠的友誼如沙裡掏金，且需長時間洗鍊</div><div class="q-opt-line">(Ｃ) 作者認為友誼標準宜降低，才交得到朋友</div><div class="q-opt-line">(Ｄ) 需要金石同堅，永不退轉，才能鑄成友誼。</div></div><div class="ans-box"><div class="ans-row"><span class="badge-wrong">❌ 當初作答：(Ｄ)</span><span class="badge-right">✅ 正確答案：(Ｂ) 真誠的友誼如沙裡掏金，且需長時間洗鍊</span></div><div class="ans-exp">💡 <strong>解析：</strong>(Ａ)「刎頸交」現實中難求。(Ｃ)作者認為即便是友誼標準降低，想找到真心的朋友還是很難得。(Ｄ)一旦真鑄成了友誼，便會金石同堅，永不退轉。</div></div><div class="card-actions"><button class="toggle-one" onclick="toggleOne(this)">🙈 隱藏解答</button><button class="master-btn" onclick="toggleMaster(this, 14)">○ 標記已掌握</button></div></div>
+<h2 class="exam-title">4. 12/23-閱讀測驗(AI補考卷)（國中國文・補考卷，115/12/23，交卷 12/24，80 分，錯 1 題）</h2>
+<div class="q-card"><div class="q-header"><div class="q-stem"><span class="q-num">第 5 題</span>「和朋友來往，我喜歡簡單，談得來便多談，談不來則緘默。」請問這句話所表達的意思與下列何者最接近？</div></div><div class="q-opts"><div class="q-opt-line">(Ａ) 有緣千里來相會，無緣對面不相逢</div><div class="q-opt-line">(Ｂ) 酒逢知己千鍾少，話不投機半句多</div><div class="q-opt-line">(Ｃ) 人生交契無老少，論交何必先同調</div><div class="q-opt-line">(Ｄ) 是非只為多開口，煩惱皆因強出頭。</div></div><div class="ans-box"><div class="ans-row"><span class="badge-wrong">❌ 當初作答：(Ａ)</span><span class="badge-right">✅ 正確答案：(Ｂ) 酒逢知己千鍾少，話不投機半句多</span></div><div class="ans-exp">💡 <strong>解析：</strong>(Ｂ)與意氣相投的知己相聚，暢飲千杯酒也不嫌多；但碰到意念相左的人，連半句話也不願多說。(Ａ)比喻人與人之間的機緣巧合，全憑緣分(Ｃ)與朋友交往不必在乎身分地位年齡等差異，重要的是能夠交心(Ｄ)多話容易引起是非，強出頭容易給自己找來煩惱。</div></div><div class="card-actions"><button class="toggle-one" onclick="toggleOne(this)">🙈 隱藏解答</button><button class="master-btn" onclick="toggleMaster(this, 15)">○ 標記已掌握</button></div></div></div><script>
+const STORE_KEY = 'mastered_' + location.pathname;
+function loadMastered() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch { return {}; }
+}
+function updateProgress() {
+  const cards = document.querySelectorAll('.q-card');
+  const done = document.querySelectorAll('.q-card.mastered').length;
+  const pct = cards.length ? Math.round((done / cards.length) * 100) : 0;
+  const fill = document.getElementById('progFill');
+  const txt = document.getElementById('progText');
+  if (fill) fill.style.width = pct + '%';
+  if (txt) txt.textContent = `已掌握 ${done} / ${cards.length} 題 (${pct}%)`;
+}
+function toggleAll(show) {
+  document.querySelectorAll('.q-card').forEach(card => {
+    card.classList.toggle('is-hidden', !show);
+    const btn = card.querySelector('.toggle-one');
+    if (btn) btn.textContent = show ? '🙈 隱藏解答' : '👁️ 顯示解答';
+  });
+}
+function toggleOne(btn) {
+  const card = btn.closest('.q-card');
+  const hidden = card.classList.toggle('is-hidden');
+  btn.textContent = hidden ? '👁️ 顯示解答' : '🙈 隱藏解答';
+}
+function toggleMaster(btn, idx) {
+  const card = btn.closest('.q-card');
+  const isDone = card.classList.toggle('mastered');
+  btn.classList.toggle('done', isDone);
+  btn.textContent = isDone ? '✓ 已掌握' : '○ 標記已掌握';
+  const data = loadMastered();
+  if (isDone) data[idx] = true; else delete data[idx];
+  localStorage.setItem(STORE_KEY, JSON.stringify(data));
+  updateProgress();
+}
+window.addEventListener('DOMContentLoaded', () => {
+  if (localStorage.getItem('study_warm_mode') === '1') document.body.classList.add('warm-mode');
+  window.addEventListener('message', e => {
+    if (e.data && e.data.type === 'warm-mode') document.body.classList.toggle('warm-mode', !!e.data.enabled);
+  });
+  const data = loadMastered();
+  document.querySelectorAll('.q-card').forEach((card, idx) => {
+    if (data[idx]) {
+      card.classList.add('mastered');
+      const btn = card.querySelector('.master-btn');
+      if (btn) { btn.classList.add('done'); btn.textContent = '✓ 已掌握'; }
+    }
+  });
+  updateProgress();
+});
+</script></body></html>
